@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarkXFoods review pack</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-subtle: #efede6;
+      --ink: #1b1a17;
+      --ink-secondary: #4c4940;
+      --ink-muted: #767267;
+      --hairline: rgba(27, 26, 23, 0.11);
+      --hairline-strong: rgba(27, 26, 23, 0.22);
+      --accent: #a63d24;
+      --accent-soft: rgba(166, 61, 36, 0.09);
+      --ok: #26643f;
+      --ok-soft: rgba(38, 100, 63, 0.10);
+      --warn: #8c5a12;
+      --warn-soft: rgba(140, 90, 18, 0.11);
+      --danger: #a42828;
+      --danger-soft: rgba(164, 40, 40, 0.10);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141412;
+        --surface: #1b1b18;
+        --surface-subtle: #23221e;
+        --ink: #eceae2;
+        --ink-secondary: #b7b3a8;
+        --ink-muted: #8a867c;
+        --hairline: rgba(236, 234, 226, 0.10);
+        --hairline-strong: rgba(236, 234, 226, 0.22);
+        --accent: #d96b4e;
+        --accent-soft: rgba(217, 107, 78, 0.14);
+        --ok: #5bb07a;
+        --ok-soft: rgba(91, 176, 122, 0.14);
+        --warn: #d8a24a;
+        --warn-soft: rgba(216, 162, 74, 0.14);
+        --danger: #df6565;
+        --danger-soft: rgba(223, 101, 101, 0.15);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .brand-context {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .mode-nav {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .mode-btn:hover {
+      color: var(--ink);
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--hairline);
+    }
+
+    .mode-btn:focus-visible,
+    .ctrl-btn:focus-visible,
+    .sub-btn:focus-visible,
+    .mm-node:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Shared Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    h2 { font-size: 18px; }
+    h3 { font-size: 16px; }
+
+    .meta-mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mind Map Layout */
+    .mm-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .mm-grid { grid-template-columns: 1fr; }
+      .shell { padding: 16px 16px 40px; }
+      .panel { padding: 16px; }
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding: 8px 0;
+    }
+
+    svg.mindmap {
+      width: 100%;
+      min-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    .mm-line {
+      fill: none;
+      stroke: var(--hairline-strong);
+      stroke-width: 1.5;
+      transition: stroke 160ms var(--ease), stroke-width 160ms var(--ease);
+    }
+
+    .mm-line.active {
+      stroke: var(--accent);
+      stroke-width: 2;
+    }
+
+    .mm-node {
+      cursor: pointer;
+    }
+
+    .mm-node rect {
+      fill: var(--surface);
+      stroke: var(--hairline-strong);
+      stroke-width: 1.25;
+      rx: 8;
+      transition: fill 140ms var(--ease), stroke 140ms var(--ease);
+    }
+
+    .mm-node:hover rect {
+      fill: var(--surface-subtle);
+    }
+
+    .mm-node.active rect {
+      fill: var(--accent-soft);
+      stroke: var(--accent);
+      stroke-width: 1.5;
+    }
+
+    .mm-node text {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      fill: var(--ink);
+      pointer-events: none;
+    }
+
+    .mm-node.active text {
+      fill: var(--accent);
+    }
+
+    .mm-hub rect {
+      fill: var(--ink);
+      rx: 10;
+    }
+
+    .mm-hub text {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      fill: var(--bg);
+    }
+
+    /* Detail Inspector */
+    .detail-list {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .detail-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+    }
+
+    .detail-list li strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .review-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .review-box strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .basis-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .basis-bar strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Slideshow */
+    .slide-panel {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .slide-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .ctrl-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .ctrl-btn.primary:hover {
+      opacity: 0.9;
+    }
+
+    .slide-title {
+      font-size: 22px;
+      line-height: 1.3;
+      margin: 24px 0 16px;
+    }
+
+    .slide-points {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .slide-points li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    .slide-points li strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      border: 0;
+      padding: 0;
+      background: var(--hairline-strong);
+      cursor: pointer;
+      transition: background-color 140ms var(--ease);
+    }
+
+    .dot.active {
+      background: var(--accent);
+    }
+
+    .keycap {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 5px;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+    }
+
+    /* Explorer */
+    .sub-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .sub-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .sub-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--hairline-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 12px 12px 0;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--ink-secondary);
+      vertical-align: top;
+    }
+
+    td:first-child {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .num-col {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    .center-col {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .sev-red {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .sev-amber {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .sev-ok {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .col-block {
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 16px;
+      background: var(--bg);
+    }
+
+    .col-block h3 {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .col-block ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 13px;
+    }
+
+    .col-block li {
+      margin-bottom: 8px;
+    }
+
+    /* Feedback Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    input[type="text"], select, textarea {
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    textarea { resize: vertical; min-height: 104px; }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .copy-msg {
+      font-size: 12.5px;
+      color: var(--ok);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-name">MarkXFoods</span>
+        <span class="brand-context">Partner review pack for Raj and Harsh</span>
+      </div>
+      <nav class="mode-nav" aria-label="View mode">
+        <button id="btn-mindmap" class="mode-btn active" onclick="setMode('mindmap')">Mind map</button>
+        <button id="btn-slides" class="mode-btn" onclick="setMode('slides')">Slideshow (10)</button>
+        <button id="btn-explorer" class="mode-btn" onclick="setMode('explorer')">Tables and feedback</button>
+      </nav>
+    </header>
+
+    <!-- MODE 1: INTERACTIVE SVG MIND MAP -->
+    <main id="mode-mindmap">
+      <div class="mm-grid">
+        <section class="panel">
+          <div class="section-head">
+            <h2>System architecture</h2>
+            <span class="meta-mono">5 pillars, Swiggy and Zomato symmetric</span>
+          </div>
+          <div class="svg-wrap">
+            <svg class="mindmap" viewBox="0 0 540 330" role="img" aria-label="MarkXFoods system mind map">
+              <!-- Connector Paths -->
+              <path id="line-onboarding" class="mm-line active" d="M 186 165 C 235 165, 235 38, 286 38" />
+              <path id="line-dashboards" class="mm-line" d="M 186 165 C 235 165, 235 102, 286 102" />
+              <path id="line-tracking"   class="mm-line" d="M 186 165 L 286 165" />
+              <path id="line-alerts"     class="mm-line" d="M 186 165 C 235 165, 235 228, 286 228" />
+              <path id="line-code"       class="mm-line" d="M 186 165 C 235 165, 235 292, 286 292" />
+
+              <!-- Center Hub -->
+              <g class="mm-hub">
+                <rect x="12" y="137" width="174" height="56" />
+                <text x="99" y="161" text-anchor="middle">MarkXFoods core</text>
+                <text x="99" y="178" text-anchor="middle" style="font-size:11px; opacity:0.75;">Swiggy and Zomato parity</text>
+              </g>
+
+              <!-- 5 Branch Nodes -->
+              <g id="node-onboarding" class="mm-node active" tabindex="0" role="button" onclick="selectPillar('onboarding')" onkeydown="if(event.key==='Enter')selectPillar('onboarding')">
+                <rect x="286" y="16" width="242" height="44" />
+                <text x="302" y="42">Onboarding and dual IDs</text>
+              </g>
+              <g id="node-dashboards" class="mm-node" tabindex="0" role="button" onclick="selectPillar('dashboards')" onkeydown="if(event.key==='Enter')selectPillar('dashboards')">
+                <rect x="286" y="80" width="242" height="44" />
+                <text x="302" y="106">Three views and plan tiers</text>
+              </g>
+              <g id="node-tracking" class="mm-node" tabindex="0" role="button" onclick="selectPillar('tracking')" onkeydown="if(event.key==='Enter')selectPillar('tracking')">
+                <rect x="286" y="143" width="242" height="44" />
+                <text x="302" y="169">Ads SPO, DPO and dual UE</text>
+              </g>
+              <g id="node-alerts" class="mm-node" tabindex="0" role="button" onclick="selectPillar('alerts')" onkeydown="if(event.key==='Enter')selectPillar('alerts')">
+                <rect x="286" y="206" width="242" height="44" />
+                <text x="302" y="232">Alerts and seven sentinels</text>
+              </g>
+              <g id="node-code" class="mm-node" tabindex="0" role="button" onclick="selectPillar('code')" onkeydown="if(event.key==='Enter')selectPillar('code')">
+                <rect x="286" y="270" width="242" height="44" />
+                <text x="302" y="296">Current code vs upgrades</text>
+              </g>
+            </svg>
+          </div>
+          <div class="basis-bar">
+            <span>Swiggy percentage basis: <strong>Food GMV</strong></span>
+            <span>Zomato percentage basis: <strong>Customer paid (GMV minus discount)</strong></span>
+          </div>
+        </section>
+
+        <aside class="panel" aria-live="polite">
+          <div id="mindmap-detail"></div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- MODE 2: 10-SLIDE PRESENTATION -->
+    <section id="mode-slides" class="hidden">
+      <div class="panel slide-panel">
+        <div class="slide-top">
+          <span id="slide-meta" class="meta-mono">Slide 1 of 10</span>
+          <div class="slide-controls">
+            <button class="ctrl-btn" onclick="prevSlide()" aria-label="Previous slide">Previous</button>
+            <button class="ctrl-btn primary" onclick="nextSlide()" aria-label="Next slide">Next</button>
+          </div>
+        </div>
+        <div id="slide-body"></div>
+        <div class="slide-footer">
+          <div id="slide-dots" class="slide-dots" aria-label="Slide selector"></div>
+          <span class="meta-mono">Keys <span class="keycap">Left</span> <span class="keycap">Right</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: TABLES & FEEDBACK -->
+    <section id="mode-explorer" class="hidden">
+      <div class="sub-nav" role="tablist">
+        <button id="sub-sentinels" class="sub-btn active" onclick="setSubTab('sentinels')">Seven fraud sentinels</button>
+        <button id="sub-parity" class="sub-btn" onclick="setSubTab('parity')">Swiggy and Zomato parity</button>
+        <button id="sub-plans" class="sub-btn" onclick="setSubTab('plans')">Plan feature matrix</button>
+        <button id="sub-code" class="sub-btn" onclick="setSubTab('code')">Code built vs upgrades</button>
+        <button id="sub-feedback" class="sub-btn" onclick="setSubTab('feedback')">Reviewer notes</button>
+      </div>
+      <div id="explorer-content" class="panel"></div>
+    </section>
+  </div>
+
+  <script>
+    const PILLARS = {
+      onboarding: {
+        title: 'Onboarding and dual IDs',
+        meta: 'Stages 1 to 3',
+        points: [
+          ['Parallel IDs', 'MX_MERCHANT, MX_BRAND, and MX_OUTLET map to one RID per brand, outlet, and aggregator. Toing always shares the Swiggy RID.'],
+          ['Tier 1 first-go intake', 'Legal entity with PAN, mandatory two-shift working hours, Stage 1 Trial MoU via Email OTP e-sign, and vaulted portal credentials.'],
+          ['Master Manager mapping', 'First login fetches Swiggy and Zomato RIDs automatically and maps the MarkX Master Manager account onto each RID.'],
+          ['Tier 2 POC readiness', 'Tag all sibling outlets as MANAGED YES or NO, run a 3 to 6 month 4-feed payout and order audit, and clear the Organic Matrix before spending on ads.'],
+          ['Governance locks', 'Live menu photo uploads stay MarkX-team-only. Every record deletion routes to Root approval.']
+        ],
+        prompt: 'Raj and Harsh: Is there any Swiggy or Zomato portal field we should auto-fetch during First Login?'
+      },
+      dashboards: {
+        title: 'Three views and plan tiers',
+        meta: '4-tier RBAC',
+        points: [
+          ['Restaurant view', 'Built for partner Admin and User roles. Includes five daily comparison anchors (Day-1, Day-2, SDLW, SDLLW, Same Day Last Month), single or combined platform toggles, and Restaurant UE.'],
+          ['POC view', 'Scoped to assigned merchants. Adds the Live Outlets Monitor, Full-Day and Time-Slot Holiday Closure manager, Inline RCA notes, and 3-tier Data-Health queue.'],
+          ['Super view', 'Built for Root and Super Admin. Aggregates all merchants, brands, outlets, and POCs with POC performance rankings and MarkXFoods Our UE.'],
+          ['Monthly brand PDF', 'Seven structured sections with Burn % kept off the cover and Page 1, Hyperpure and Packaging Material excluded from Burn %, and weighted-totals-only math.'],
+          ['Modular tiers', 'Base, Pro, and Ultimate tiers plus one-time Menu Engineering and Competitor Menu Audit add-ons. Pricing stays deferred until market-ready.']
+        ],
+        prompt: 'Raj and Harsh: Which single feature should shift between Base, Pro, and Ultimate to improve partner conversion?'
+      },
+      tracking: {
+        title: 'Ads SPO, DPO and dual UE',
+        meta: 'Symmetric rules',
+        points: [
+          ['Core inversion', 'Aggregators maximise Ads RPO and RDPO. MarkXFoods minimises whole-sole Ads SPO and RDPO while maximising SDPO, ZDPO, and bank realization.'],
+          ['Six Ads SPO buckets', 'Total Ads SPO breaks into cpc_ads_spo, cba_ads_spo, unlimited_ads_spo, hyperboost_ads_spo, top_picks_ads_spo, and topical_tryouts_other_spo across both platforms.'],
+          ['DPO optimization', 'Sustain CDPO and CDGMV% inside the target band, maximise SDPO/ZDPO and Platform-Funded Share %, and keep FOC credits separate from paid caps.'],
+          ['Weighted-totals math', 'All period ratios compute from summed numerators divided by summed denominators. Never average daily percentages.'],
+          ['Dual unit economics', 'Res UE tracks net bank contribution per order for the restaurant. Our UE tracks MarkXFoods margin per POC and client.']
+        ],
+        prompt: 'Raj and Harsh: Are any 2026 Swiggy or Zomato ad billing headers missing from the six Ads SPO buckets?'
+      },
+      alerts: {
+        title: 'Alerts and seven sentinels',
+        meta: 'Zero-tolerance shield',
+        points: [
+          ['Red vs yellow discipline', 'Red fires an instant alert at T=0 and repeats in daily, weekly, and monthly reports. Yellow never pings live and logs into scheduled digests.'],
+          ['Two-stage ad defense', 'Silent mid-month CPC inflation triggers yellow at 5 to 10% and red above 10%. Month-end zero-delivery deductions have zero tolerance.'],
+          ['Contract cap and RDPO', 'Any Ads SPO over the locked Approval_ID cap is zero-tolerance red. RDPO drift is yellow at 1 to 2% and red at 3% or higher.'],
+          ['Coupon and channel traps', 'Bank coupons (AMEX, AXIS, HDFC) booked in RDGMV, Toing base-price-as-discount defects, and unapproved weekend opt-ins all trigger red alerts.'],
+          ['Auto-close and tickets', '15-minute or 2-order circuit breaker runs with independent Outlet by Platform toggles. Every breach spawns a Dispute Ticket ID.']
+        ],
+        prompt: 'Raj and Harsh: Should festive weekends allow a temporary CPC band override, or stay locked at 5 to 10%?'
+      },
+      code: {
+        title: 'Current code vs upgrades',
+        meta: 'markxfoods-core audit',
+        points: [
+          ['Already built', 'Swiggy, Zomato, and Petpooja scrapers, SQLite WAL lakes, payout and report normalizers (with Toing, Hyperpure, and granular ad headers), 11 Flask templates, and RCA alerting.'],
+          ['Verified weekly bug', 'payout_normalizer.py currently persists deductions_master and discount_campaigns only on monthly runs. Fixing weekly persistence unlocks mid-month pacing.'],
+          ['Phases 1 and 2', 'Harden existing scrapers, add a Swiggy Ads campaign scraper, wire Outlet Edge IP with Home Prod failover, and add monthly_approvals, dispute_tickets, and dual_ue tables.'],
+          ['Phases 3 and 4', 'Finalize the S-to-Z terminology dictionary one by one, wire all seven sentinels, and ship the three views, 4-tier RBAC, and 7-section PDF report.'],
+          ['Parked for V2.1+', 'Competitor Intelligence, Meeting MoM tracker, extra aggregators (Ownly, Magicpin, DotPe), and partner self-serve auto-kill toggles.']
+        ],
+        prompt: 'Raj and Harsh: Which upgrade from Phases 1 to 4 delivers the strongest Day-1 impact for restaurant owners?'
+      }
+    };
+
+    const SLIDES = [
+      {
+        section: 'Core mandate',
+        title: 'Symmetric margin protection across Swiggy and Zomato',
+        points: [
+          ['Bi-directional symmetry', 'Every metric, ad bucket, discount check, and fraud rule uncovered on Swiggy is replicated on Zomato, and vice versa.'],
+          ['Platform basis preserved', 'Swiggy percentages calculate on Food GMV. Zomato percentages calculate on Customer-Paid Value (GMV minus discount).'],
+          ['Single unified codebase', 'All engineering stays inside markxfoods-core with strict separation between Git code, local runtime data, and the external security vault.']
+        ]
+      },
+      {
+        section: 'Onboarding',
+        title: 'Zero-friction three-tier onboarding and dual IDs',
+        points: [
+          ['Parallel IDs', 'Internal MX_MERCHANT, MX_BRAND, and MX_OUTLET IDs bind to external Swiggy and Zomato RIDs. Toing always shares the Swiggy RID.'],
+          ['Stage 1 Trial MoU', 'Dynamic clauses assembled by partner profile and signed via Email OTP before credential access starts. Auto-close stays dry-run during trial.'],
+          ['Post-login readiness', 'First login maps the MarkX Master Manager account, runs a 3 to 6 month 4-feed audit, and clears the Organic Matrix before any ad spend.']
+        ]
+      },
+      {
+        section: 'Metric inversion',
+        title: 'Inverting aggregator goals with Ads SPO and DPO',
+        points: [
+          ['Whole-sole Ads SPO', 'Minimise Total Ad Spend divided by Delivered Orders across six buckets: CPC, CBA, Unlimited, Hyperboost, Top Picks, and Topical or Other.'],
+          ['DPO optimization', 'Minimise restaurant-funded RDPO, maximise platform-funded SDPO and ZDPO, and sustain total CDPO inside the conversion target band.'],
+          ['Clean accounting', 'Exclude FOC ad credits from paid caps, exclude Hyperpure and Packaging Material from Burn %, and enforce weighted-totals-only math.']
+        ]
+      },
+      {
+        section: 'Extraction mechanics',
+        title: 'Defending against the two-stage ad extraction game',
+        points: [
+          ['Stage 1 mid-month inflation', 'Per-click CPC rates silently rise without partner notice, draining monthly ad budgets ahead of schedule.'],
+          ['Stage 2 month-end dumping', 'When monthly targets lag, RID-level deductions get marked under Unlimited, Automated UL, Top Picks, Hyperboost, CBA, or Topical with zero delivery.'],
+          ['Silent payout leaks', 'Unspent ad budgets skimmed in Month N+1 Week 1, bank coupons booked into RDGMV, and value-channel price cuts billed as restaurant discounts.']
+        ]
+      },
+      {
+        section: 'Fraud sentinels',
+        title: 'Seven tightened thresholds applied to both platforms',
+        points: [
+          ['CPC and month-end', 'Effective CPC inflation: 5 to 10% yellow, above 10% red. Month-end zero-delivery deductions: zero tolerance red.'],
+          ['Ads SPO and bundles', 'Ads SPO above approved monthly plan: zero tolerance red. Bundle delivery variance above 5% or refund aged over 7 days: red.'],
+          ['Discounts and channels', 'Bank coupons in RDGMV and sub-platform price-as-discount traps: zero tolerance red. RDPO drift: 1 to 2% yellow, 3% or higher red.']
+        ]
+      },
+      {
+        section: 'Active defense',
+        title: 'Pre-month consent lock and 15-minute auto-close shield',
+        points: [
+          ['Approval_ID lock (22nd to 25th)', 'POC drafts Outlet by Platform by Construct budget with 18% GST. Four automated sanity checks run before partner OTP approval locks the cap.'],
+          ['Default-zero guard', 'Every unlisted ad construct automatically locks to 0 rs so any surprise billing fires an instant red alert.'],
+          ['Circuit breaker and tickets', '15-minute or 2-order auto-close runs per outlet and platform. Every negative payout variance spawns a tracked Dispute Ticket ID.']
+        ]
+      },
+      {
+        section: 'Dashboards',
+        title: 'Three role-specific views under four-tier RBAC',
+        points: [
+          ['Restaurant view', 'Five daily anchors (Day-1, Day-2, SDLW, SDLLW, Same Day Last Month), Swiggy/Zomato/Both toggles, and per-order Res UE.'],
+          ['POC view', 'Filtered by assigned Merchant, Brand, Outlet, and Platform with Live Outlets Monitor, Holiday Closures, Inline RCA, and Data-Health queue.'],
+          ['Super view', 'Portfolio command center across all clients and POCs, showing POC rankings (highest and weakest parameter) and MarkXFoods Our UE.']
+        ]
+      },
+      {
+        section: 'Client reporting',
+        title: 'One-click seven-section monthly brand PDF',
+        points: [
+          ['Owner-first layout', 'Cover page highlights Combined GMV, Orders, and AOV, keeping Burn % off Page 1 so partners review growth and cash first.'],
+          ['Operational depth', 'Side-by-side platform MoM, FOR/MFR accuracy, outlet cancellations, Star Ratings vs Written Reviews, top categories, and clean P&L.'],
+          ['Safe delivery', 'Email Pack (0 rs), 1-to-1 Official Meta WhatsApp Utility PDF (<5 MB), or Telegram Group Bot (0 rs) with zero unofficial bot ban risk.']
+        ]
+      },
+      {
+        section: 'Codebase audit',
+        title: 'Current markxfoods-core foundation vs planned upgrades',
+        points: [
+          ['Verified foundation', 'Swiggy, Zomato, and Petpooja scrapers, SQLite WAL lakes, granular payout normalizer, 11 Flask templates, and anomaly/RCA engines already exist.'],
+          ['Critical fix queued', 'Update payout_normalizer.py so weekly runs persist deductions_master and discount_campaigns alongside monthly runs.'],
+          ['Four-phase build', 'Phase 1 scrapers and edge failover, Phase 2 column-by-column DB migrations, Phase 3 metric validation, Phase 4 three-view UI and PDF engine.']
+        ]
+      },
+      {
+        section: 'Review checklist',
+        title: 'Four decisions for Raj and Harsh',
+        points: [
+          ['Ad header coverage', 'Confirm whether any 2026 Swiggy or Zomato billing headers are missing from the six Ads SPO sub-buckets.'],
+          ['Threshold pressure test', 'Review CPC 5 to 10%, zero-tolerance month-end and Ads SPO, and RDPO 1 to 2% / 3%+ thresholds for festive edge cases.'],
+          ['Tier packaging and notes', 'Review the Base, Pro, and Ultimate split in the Tables tab and log feedback in Reviewer notes to copy directly back.']
+        ]
+      }
+    ];
+
+    let activePillar = 'onboarding';
+    let currentSlide = 0;
+    let activeSubTab = 'sentinels';
+
+    function setMode(mode) {
+      ['mindmap', 'slides', 'explorer'].forEach(m => {
+        document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('btn-' + m).classList.toggle('active', m === mode);
+      });
+    }
+
+    function selectPillar(id) {
+      activePillar = id;
+      Object.keys(PILLARS).forEach(k => {
+        document.getElementById('node-' + k).classList.toggle('active', k === id);
+        document.getElementById('line-' + k).classList.toggle('active', k === id);
+      });
+      const p = PILLARS[id];
+      document.getElementById('mindmap-detail').innerHTML = `
+        <div class="section-head">
+          <h2>${p.title}</h2>
+          <span class="meta-mono">${p.meta}</span>
+        </div>
+        <ul class="detail-list">
+          ${p.points.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('')}
+        </ul>
+        <div class="review-box"><strong>Open question:</strong> ${p.prompt}</div>
+      `;
+    }
+
+    function renderSlide() {
+      const s = SLIDES[currentSlide];
+      document.getElementById('slide-meta').textContent = `Slide ${currentSlide + 1} of ${SLIDES.length} · ${s.section}`;
+      document.getElementById('slide-body').innerHTML = `
+        <h2 class="slide-title">${s.title}</h2>
+        <ul class="slide-points">
+          ${s.points.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('')}
+        </ul>
+      `;
+      document.getElementById('slide-dots').innerHTML = SLIDES.map((_, i) =>
+        `<button class="dot ${i === currentSlide ? 'active' : ''}" onclick="goSlide(${i})" aria-label="Go to slide ${i + 1}"></button>`
+      ).join('');
+    }
+
+    function nextSlide() { currentSlide = (currentSlide + 1) % SLIDES.length; renderSlide(); }
+    function prevSlide() { currentSlide = (currentSlide - 1 + SLIDES.length) % SLIDES.length; renderSlide(); }
+    function goSlide(i) { currentSlide = i; renderSlide(); }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('mode-slides').classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      }
+    });
+
+    function setSubTab(tab) {
+      activeSubTab = tab;
+      ['sentinels', 'parity', 'plans', 'code', 'feedback'].forEach(t => {
+        document.getElementById('sub-' + t).classList.toggle('active', t === tab);
+      });
+      renderExplorer();
+    }
+
+    function renderExplorer() {
+      const el = document.getElementById('explorer-content');
+      if (activeSubTab === 'sentinels') {
+        el.innerHTML = `
+          <div class="section-head">
+            <h2>Seven symmetric fraud sentinels</h2>
+            <span class="meta-mono">Applied identically to Swiggy and Zomato</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sentinel</th>
+                  <th>Detection signal</th>
+                  <th>Watch threshold</th>
+                  <th>Red alert threshold</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Silent CPC inflation</td>
+                  <td>Effective CPC (CPC spend divided by clicks) vs rolling baseline</td>
+                  <td><span class="sev-amber">+5% to +10%</span></td>
+                  <td><span class="sev-red">Above +10%</span></td>
+                </tr>
+                <tr>
+                  <td>Month-end zero-delivery dump</td>
+                  <td>Days 28 to 31 deductions, 2x to 3x fixed-fee spikes, zero impressions</td>
+                  <td>None</td>
+                  <td><span class="sev-red">0% tolerance</span></td>
+                </tr>
+                <tr>
+                  <td>Ads SPO cap and budget skimming</td>
+                  <td>Spend over locked Approval_ID, Month N+1 Week 1 skimming, over 2 stacked headers</td>
+                  <td>None</td>
+                  <td><span class="sev-red">0% tolerance</span></td>
+                </tr>
+                <tr>
+                  <td>Bundle variance and refund aging</td>
+                  <td>Contracted vs served bundle delivery gap or open dispute without credit note</td>
+                  <td>None</td>
+                  <td><span class="sev-red">Over 5% gap or 7 days</span></td>
+                </tr>
+                <tr>
+                  <td>Bank coupon RDGMV and RDPO drift</td>
+                  <td>Bank prefixes (AMEX, AXIS, HDFC) in RDGMV; week-over-week RDPO shift</td>
+                  <td><span class="sev-amber">RDPO 1% to 2%</span></td>
+                  <td><span class="sev-red">Bank 0% / RDPO 3%+</span></td>
+                </tr>
+                <tr>
+                  <td>Sub-platform price and commission</td>
+                  <td>Value-channel base-price cut billed as RD; bundled LD or loyalty fees</td>
+                  <td>None</td>
+                  <td><span class="sev-red">Price 0% / Comm +4%+</span></td>
+                </tr>
+                <tr>
+                  <td>Weekend opt-in and post-revoke</td>
+                  <td>Unapproved Fri 18:00 to Sun 23:59 promos; coupon active past 24h revoke</td>
+                  <td>None</td>
+                  <td><span class="sev-red">0% tolerance</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>`;
+      } else if (activeSubTab === 'parity') {
+        el.innerHTML = `
+          <div class="section-head">
+            <h2>Bi-directional platform parity</h2>
+            <span class="meta-mono">Swiggy basis: Food GMV · Zomato basis: Customer paid</span>
+          </div>
+          <div class="two-col">
+            <div class="col-block">
+              <h3>Swiggy findings replicated on Zomato</h3>
+              <ul>
+                <li>Two-stage ad defense: silent CPC rate inflation and month-end zero-delivery dumps across Manual CPC, BAU, BOS, Brand Tile, SGM/GM2, and Extra Inventory Ads.</li>
+                <li>Six-bucket Ads SPO taxonomy mapped onto Zomato ad constructs.</li>
+                <li>Cross-month unspent budget skimming and multi-product stacking alerts.</li>
+                <li>Discount mirroring: SDPO to ZDPO, SDGMV to ZDGMV, and Platform-Funded Share %.</li>
+                <li>Bank and card coupon RDGMV leakage detection.</li>
+                <li>Sub-platform base-price-as-discount and hidden commission bundling checks on value channels.</li>
+                <li>Weekend auto-opt-in, post-revoke leakage past 24 hours, and 79-metric operational parity.</li>
+              </ul>
+            </div>
+            <div class="col-block">
+              <h3>Zomato findings replicated on Swiggy</h3>
+              <ul>
+                <li>FOC (free-of-cost) ad credits tracked separately so free credits never trigger paid overspend alerts.</li>
+                <li>Mid-month split daily budget pacing (for example, 1st to 9th vs 10th to 30th).</li>
+                <li>Smart codes, customer segment splits (New, Repeat, Lapsed), and co-funding share ladders.</li>
+                <li>Items on Hold and Images on Hold pulled directly into the POC menu hygiene queue.</li>
+                <li>FOR/MFR accuracy, non-refunded complaints, and Star Ratings vs Written Reviews split.</li>
+                <li>Three-benchmark rolling burn context (MTD, last 3 payouts, last 3 months) and non-operating exclusions (Hyperpure and Packaging Material).</li>
+                <li>Order-export PII stripping (DPDP) and weighted-totals-only period math.</li>
+              </ul>
+            </div>
+          </div>`;
+      } else if (activeSubTab === 'plans') {
+        el.innerHTML = `
+          <div class="section-head">
+            <h2>Plan feature matrix</h2>
+            <span class="meta-mono">Pricing deferred until market-ready</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Module</th>
+                  <th class="center-col">Base</th>
+                  <th class="center-col">Pro</th>
+                  <th class="center-col">Ultimate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Three-tier onboarding, dual IDs, vaulted credentials</td><td class="center-col"><span class="sev-ok">Included</span></td><td class="center-col"><span class="sev-ok">Included</span></td><td class="center-col"><span class="sev-ok">Included</span></td></tr>
+                <tr><td>Restaurant view (5-anchor DoD, Swiggy/Zomato/Both)</td><td class="center-col"><span class="sev-ok">Included</span></td><td class="center-col"><span class="sev-ok">Included</span></td><td class="center-col"><span class="sev-ok">Included</span></td></tr>
+                <tr><td>Seven-section monthly PDF (Email) and yellow digests</td><td class="center-col"><span class="sev-ok">Included</span></td><td class="center-col"><span class="sev-ok">Included</span></td><td class="center-col"><span class="sev-ok">Included</span></td></tr>
+                <tr><td>Seven fraud sentinels (red instant) and Approval_ID lock</td><td class="center-col">—</td><td class="center-col"><span class="sev-ok">Included</span></td><td class="center-col"><span class="sev-ok">Included</span></td></tr>
+                <tr><td>15-minute / 2-order auto-close and Live Outlets Monitor</td><td class="center-col">—</td><td class="center-col"><span class="sev-ok">Included</span></td><td class="center-col"><span class="sev-ok">Included</span></td></tr>
+                <tr><td>Dispute Ticket ledger and daily complaint alerts</td><td class="center-col">—</td><td class="center-col"><span class="sev-ok">Included</span></td><td class="center-col"><span class="sev-ok">Included</span></td></tr>
+                <tr><td>Restaurant UE and manual dish costing</td><td class="center-col">—</td><td class="center-col"><span class="sev-ok">Included</span></td><td class="center-col"><span class="sev-ok">Included</span></td></tr>
+                <tr><td>Three-way POS order matching (Petpooja, Rista, UrbanPiper)</td><td class="center-col">—</td><td class="center-col">Optional</td><td class="center-col"><span class="sev-ok">Included</span></td></tr>
+                <tr><td>POC view, Super view (Our UE), Inline RCA, Data-Health queue</td><td class="center-col">—</td><td class="center-col">—</td><td class="center-col"><span class="sev-ok">Included</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="review-box"><strong>One-time add-ons:</strong> Menu Engineering and 3-Way SKU Matrix, Competitor Menu Audit, and Fresh Aggregator Onboarding (Stream B).</div>`;
+      } else if (activeSubTab === 'code') {
+        el.innerHTML = `
+          <div class="section-head">
+            <h2>Verified codebase vs planned upgrades</h2>
+            <span class="meta-mono">Repository: markxfoods-core (dev branch)</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>Built on disk</th>
+                  <th>Planned upgrade (Phases 1 to 4)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Scrapers</td>
+                  <td>Swiggy, Zomato, and Petpooja scrapers with stealth CDP session vault</td>
+                  <td>Harden scrapers, add Swiggy Ads campaign scraper, wire Outlet Edge IP with Home Prod failover</td>
+                </tr>
+                <tr>
+                  <td>Payout normalizer</td>
+                  <td>Parses Toing, Hyperpure, and granular ad headers into deductions_master</td>
+                  <td>Fix weekly persistence bug (currently monthly-only) and map all headers into six Ads SPO buckets</td>
+                </tr>
+                <tr>
+                  <td>Database schema</td>
+                  <td>SQLite WAL lakes for daily metrics, orders, payouts, contracts, and outlets</td>
+                  <td>Add monthly_approvals, dispute_tickets, poc_assignments, holiday_closures, and dual_ue tables</td>
+                </tr>
+                <tr>
+                  <td>Alerts and RBAC</td>
+                  <td>Two-role auth, basic uptime/cancellation alerting, and RCA engine</td>
+                  <td>Wire seven tightened sentinels, 15-min/2-order circuit breaker, 4-tier RBAC, 3 views, and 7-section PDF</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>`;
+      } else {
+        el.innerHTML = `
+          <div class="section-head">
+            <h2>Reviewer notes</h2>
+            <span class="meta-mono">Copy notes to send via WhatsApp or email</span>
+          </div>
+          <div class="form-grid">
+            <label class="field">Reviewer name
+              <input id="fb-name" type="text" placeholder="Raj or Harsh" />
+            </label>
+            <label class="field">Topic
+              <select id="fb-pillar">
+                <option>All pillars</option>
+                <option>Onboarding and dual IDs</option>
+                <option>Three views and plan tiers</option>
+                <option>Ads SPO, DPO and dual UE</option>
+                <option>Alerts and seven sentinels</option>
+                <option>Current code vs upgrades</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">Suggested changes or missing edge cases
+            <textarea id="fb-notes" placeholder="Add missing Swiggy/Zomato headers, threshold adjustments, or tier changes"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="ctrl-btn primary" onclick="copyFeedback()">Copy feedback summary</button>
+            <span id="fb-status" class="copy-msg" role="status"></span>
+          </div>`;
+      }
+    }
+
+    function copyFeedback() {
+      const name = document.getElementById('fb-name').value.trim() || 'Reviewer';
+      const pillar = document.getElementById('fb-pillar').value;
+      const notes = document.getElementById('fb-notes').value.trim() || 'No notes entered';
+      const out = `MarkXFoods review feedback\nReviewer: ${name}\nTopic: ${pillar}\nNotes:\n${notes}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(out).then(() => {
+          document.getElementById('fb-status').textContent = 'Copied to clipboard.';
+        }).catch(() => {
+          document.getElementById('fb-status').textContent = 'Select and copy the text from the box above.';
+        });
+      } else {
+        document.getElementById('fb-status').textContent = 'Select and copy the text from the box above.';
+      }
+    }
+
+    selectPillar('onboarding');
+    renderSlide();
+    renderExplorer();
+  </script>
+</body>
+</html>
