@@ -661,39 +661,39 @@
 
               <!-- Level 3 Leaf Nodes (15 Detail Nodes) -->
               <g class="mm-leaf leaf-onboarding active" onclick="selectPillar('onboarding')" style="cursor:pointer;">
-                <rect x="620" y="16" width="444" height="28" /><text x="632" y="34">Parallel Dual-IDs (Toing = Swiggy ID) + 2-shift working hours</text>
-                <rect x="620" y="50" width="444" height="28" /><text x="632" y="68">Mandatory POC item-by-item Toing price verification</text>
-                <rect x="620" y="84" width="444" height="28" /><text x="632" y="102">Stage 1/2 OTP MoU + 3-6 mo Day-0 audit + Organic Matrix gate</text>
+                <rect x="620" y="16" width="444" height="28" /><text x="632" y="34">Lead-first Email/Phone OTP signup + multi-slot hours (no manual address)</text>
+                <rect x="620" y="50" width="444" height="28" /><text x="632" y="68">Automated Toing item-by-item price check (POC runs &amp; analyzes)</text>
+                <rect x="620" y="84" width="444" height="28" /><text x="632" y="102">Docs-extracted setup + Trial MoU + 3-6 mo audit + Organic Matrix</text>
               </g>
 
               <g class="mm-leaf leaf-dashboards" onclick="selectPillar('dashboards')" style="cursor:pointer;">
-                <rect x="620" y="124" width="444" height="28" /><text x="632" y="142">Restaurant View: 5 daily anchors + Swiggy/Zomato/Both + Res UE</text>
+                <rect x="620" y="124" width="444" height="28" /><text x="632" y="142">Restaurant View: 5 daily anchors + C2P/P2O funnel + Res UE</text>
                 <rect x="620" y="158" width="444" height="28" /><text x="632" y="176">POC View: Live Monitor + Holiday slots + Inline RCA + Data-Health</text>
-                <rect x="620" y="192" width="444" height="28" /><text x="632" y="210">Super View: POC Rankings + Our UE + 7-Section Monthly Brand PDF</text>
+                <rect x="620" y="192" width="444" height="28" /><text x="632" y="210">Super View: POC Rankings + Our UE + 7-Section PDF (single format)</text>
               </g>
 
               <g class="mm-leaf leaf-tracking" onclick="selectPillar('tracking')" style="cursor:pointer;">
-                <rect x="620" y="232" width="444" height="28" /><text x="632" y="250">Whole-sole Ads SPO (6 buckets) + Ads FOC excluded from paid caps</text>
-                <rect x="620" y="266" width="444" height="28" /><text x="632" y="284">RDPO active in V1 (SDPO/ZDPO platform share parked for V2)</text>
-                <rect x="620" y="300" width="444" height="28" /><text x="632" y="318">Live Monthly Payout What-If Calculator + Schema Sentinel + 18% GST</text>
+                <rect x="620" y="232" width="444" height="28" /><text x="632" y="250">Ads SPO (6 buckets) + Ads FOC + Split Pacing (both platforms)</text>
+                <rect x="620" y="266" width="444" height="28" /><text x="632" y="284">Commission on Customer Paid · RDPO in V1 (platform share in V2)</text>
+                <rect x="620" y="300" width="444" height="28" /><text x="632" y="318">Live Payout What-If Calculator (Founder-approved math) + Schema Sentinel</text>
               </g>
 
               <g class="mm-leaf leaf-alerts" onclick="selectPillar('alerts')" style="cursor:pointer;">
                 <rect x="620" y="340" width="444" height="28" /><text x="632" y="358">CPC Click Price Inflation (5-10% watch / 10%+ red) + 0% month-end dump</text>
-                <rect x="620" y="374" width="444" height="28" /><text x="632" y="392">Pre-Month Approval ID + 15-min/2-order Auto-Close + Dispute Ledger</text>
-                <rect x="620" y="408" width="444" height="28" /><text x="632" y="426">Shubham deep-dive: Live frontend tracking, projection cards, item monitor</text>
+                <rect x="620" y="374" width="444" height="28" /><text x="632" y="392">Live Order Capture (deduped) + Once-daily EOD re-check &amp; closure</text>
+                <rect x="620" y="408" width="444" height="28" /><text x="632" y="426">15-min/2-order Auto-Close + Shubham live tracking &amp; projection cards</text>
               </g>
 
               <g class="mm-leaf leaf-progress" onclick="selectPillar('progress')" style="cursor:pointer;">
                 <rect x="620" y="448" width="444" height="28" /><text x="632" y="466">Done: Scrapers, Toing/Hyperpure split, Schema Sentinel, core views</text>
-                <rect x="620" y="482" width="444" height="28" /><text x="632" y="500">Pending V1: Weekly ad persistence, Swiggy Ads puller, 6 Sentinels, PDF</text>
+                <rect x="620" y="482" width="444" height="28" /><text x="632" y="500">Pending V1: Live order feed + EOD check, Swiggy Ads, 6 Sentinels, PDF</text>
                 <rect x="620" y="516" width="444" height="28" /><text x="632" y="534">Planned V2: Platform discount share, Competitor Intel, MoM, extra apps</text>
               </g>
             </svg>
           </div>
           <div class="basis-bar">
-            <span>Swiggy percentage basis: <strong>Food GMV (+18% GST on fees/ads)</strong></span>
-            <span>Zomato percentage basis: <strong>Customer paid / CV (+18% GST on fees/ads)</strong></span>
+            <span>Commission basis (both platforms): <strong>Customer Paid</strong></span>
+            <span>Ads/Discount % basis: <strong>Swiggy GMV · Zomato CV (+18% GST)</strong></span>
           </div>
         </div>
 
@@ -726,60 +726,60 @@
     const PILLARS = {
       onboarding: {
         title: 'Onboarding and Toing check',
-        meta: 'Stages 1 to 3',
+        meta: 'Lead-first zero-friction setup',
         points: [
-          ['Parallel IDs', 'Merchant, Brand, and Outlet map to external Swiggy and Zomato IDs. Toing always shares the Swiggy outlet ID.'],
-          ['Tier 1 first-go', 'Legal details with PAN, mandatory two-shift working hours, Stage 1 Trial MoU via Email OTP e-sign, and secure login capture.'],
-          ['Mandatory Toing item price check', 'If an outlet is live on Toing, the POC must verify every single item price on Toing against agreed pricing.'],
-          ['Tier 2 POC readiness', 'Tag all sibling outlets (MANAGED YES or NO), run a 3 to 6 month payout and order audit, and clear Organic Hygiene before spending on ads.'],
+          ['Gate 1: Instant OTP signup', 'Client creates an ID with Email or Phone OTP first so we always capture contact details and never lose an incoming lead.'],
+          ['Gate 2: Minimal input + docs', 'Client enters only Name, custom multi-slot operating hours/days (e.g. 4am–12pm, 1pm–4pm, 7pm–1am next day), and Swiggy/Zomato logins. No manual address entry; address and legal details come strictly from uploaded documents.'],
+          ['Gate 3: Backend setup & Trial MoU', 'Once logged in and docs are shared, our team processes setup, maps Parallel Dual-IDs (Toing = Swiggy ID), and shares the Trial MoU.'],
+          ['Automated Toing & hygiene checks', 'POC never checks items manually; POC runs our automated Toing item-price check and Items/Images on Hold audit (both Swiggy & Zomato) and analyzes flagged exceptions.'],
           ['Governance locks', 'Live menu photos stay MarkX-team-only. Every deletion requires Founder approval.']
         ],
-        prompt: 'Raj, Harsh and Shubham: Any other Day-1 onboarding check a POC must clear before live monitoring starts?'
+        prompt: 'Raj, Harsh and Shubham: Any other Day-1 automated check a POC should run before live monitoring starts?'
       },
       dashboards: {
-        title: 'Planned views and tiers',
+        title: 'Planned views (single unified format)',
         meta: '3 views, 4-tier access',
         points: [
-          ['Restaurant view', 'Five daily anchors (Day-1, Day-2, SDLW, SDLLW, Same Day Last Month), Swiggy/Zomato/Both toggles, and Restaurant UE.'],
-          ['POC view', 'Scoped to assigned merchants with Live Outlets Monitor, Holiday Closures, Inline RCA, Menu Hygiene queue, and Data-Health queue.'],
+          ['Single format for V1', 'No Free/Paid/Pro/Ultimate tier splits right now; everything builds in one unified format until the product is live.'],
+          ['Restaurant view', 'Five daily anchors (Day-1, Day-2, SDLW, SDLLW, Same Day Last Month), Swiggy/Zomato/Both toggles, extended I2M → M2C → C2P → P2O funnel (catches high packaging charges), and Restaurant UE.'],
+          ['POC view', 'Scoped to assigned merchants with Live Outlets Monitor, Time-Level/Day-Level Holiday Closures, Inline RCA, Menu Hygiene (both platforms), and 3-tier Data-Health queue.'],
           ['Super view', 'Aggregates all merchants, brands, outlets, and POCs with POC performance rankings and MarkXFoods Our UE.'],
-          ['Monthly brand PDF', 'Seven structured sections with Burn % kept off the cover and Page 1, and Hyperpure or Packaging Material excluded from Burn %.'],
-          ['Modular tiers', 'Base, Pro, and Ultimate tiers plus one-time Menu Engineering and Competitor Audit add-ons. Pricing finalized once market-ready.']
+          ['Monthly brand PDF', 'Seven structured sections with Burn % kept off the cover and Page 1, and Hyperpure or Packaging Material excluded from Burn %.']
         ],
-        prompt: 'Which feature should shift between Base, Pro, and Ultimate to improve partner conversion?'
+        prompt: 'What single insight on the Restaurant or POC view will owners check first every morning?'
       },
       tracking: {
         title: 'Ads SPO, RDPO and payouts',
-        meta: 'V1 active + V2 planned',
+        meta: 'Founder-dictated formulas only',
         points: [
-          ['Whole-sole Ads SPO', 'Minimise Total Ad Spend divided by Delivered Orders across six buckets: CPC, CBA, Unlimited, Hyperboost, Top Picks, and Topical or Other.'],
-          ['Ads FOC and GST basis', 'Ads FOC credits stay separate from paid caps. Swiggy budgets run on GMV (+18% GST); Zomato budgets run on CV (+18% GST).'],
-          ['Live Payout What-If Calculator', 'Tweak planned RDGMV or Ads spend during pre-month planning to auto-project next month bank payout using the last 3 months baseline.'],
-          ['Discounts (V1 vs V2)', 'V1 tracks restaurant-funded RDPO and RDGMV from actual payouts. Platform-funded share (SDPO/ZDPO) is parked for V2 because portals do not show it.'],
-          ['Schema Sentinel on payouts', 'Automatically catches any new, random, or unmapped deduction column in Swiggy or Zomato payout sheets so nothing slips through.']
+          ['Founder-only formula rule', 'The system never invents calculation formulas; every metric and calculator uses strictly the exact math approved by the Founder.'],
+          ['Commission & GST basis', 'Commission calculates on Customer Paid (not Gross GMV) on both Swiggy and Zomato. Ads/Discount % uses GMV on Swiggy and CV on Zomato (+18% GST).'],
+          ['Whole-sole Ads SPO (6 buckets)', 'Minimise Total Ad Spend ÷ Delivered Orders across CPC, CBA, Unlimited, Hyperboost, Top Picks, and Topical/Other. Ads FOC & Mid-Month Split Pacing apply identically to BOTH platforms.'],
+          ['Live Payout What-If Calculator', 'Tweak planned RDGMV or Ads spend during pre-month planning to auto-project next month bank payout using the last 3 months actual baseline.'],
+          ['Discounts (V1 vs V2)', 'V1 tracks restaurant-funded RDPO/RDGMV from actual payouts. Platform-funded share (SDPO/ZDPO) is parked for V2 because portals do not expose it.']
         ],
         prompt: 'Are any 2026 Swiggy or Zomato ad or payout deduction headers missing from our tracker?'
       },
       alerts: {
-        title: 'Monitoring and six sentinels',
+        title: 'Monitoring, live orders and sentinels',
         meta: 'Active margin shield',
         points: [
-          ['Red vs yellow discipline', 'Red fires an instant push at T=0 and repeats in daily, weekly, and monthly reports. Yellow logs quietly in scheduled digests.'],
-          ['CPC click price inflation', 'Tracks Effective CPC (spend divided by clicks). 5 to 10% jump triggers yellow watch; 10% or above triggers red alert.'],
-          ['Month-end and Ads SPO caps', 'Month-end zero-delivery dumps and Ads SPO over the approved monthly plan both carry zero tolerance (instant red alert).'],
-          ['RDPO, Toing and weekend opt-in', 'RDPO drift is yellow at 1 to 2% and red at 3%+. Toing price-as-discount defects and unapproved weekend opt-ins trigger red alerts.'],
-          ['Live monitoring (Shubham deep-dive)', '15-min/2-order auto-close shield plus expanded live frontend activity capture, live projection cards, and live item/outlet tracker.']
+          ['Live order capture + EOD check', 'Continuously captures live orders across all platforms during operating hours (with deduplication safeguards) and runs one final end-of-day re-check after outlet close to reconcile and close the day.'],
+          ['CPC click price inflation', 'Tracks Effective CPC (spend ÷ clicks) on both platforms: 5 to 10% triggers yellow watch; 10% or above triggers red alert.'],
+          ['Month-end & Ads SPO caps', 'Month-end zero-delivery dumps and Ads SPO over the locked monthly plan both carry zero tolerance (instant red alert).'],
+          ['Auto-close circuit breaker', '15-minute or 2-order auto-pause on live unconsented discounts/price tampering (choice of pausing just the affected item or the whole outlet per platform).'],
+          ['Expanding with Shubham next', 'Live frontend activity tracking, live projection cards, live item/outlet tracker, and weekend opt-in rules queued for Shubham Sahu deep-dive.']
         ],
-        prompt: 'Shubham, Raj and Harsh: Which live intraday signal matters most for catching problems before dinner rush?'
+        prompt: 'Shubham, Raj and Harsh: Which live intraday signal matters most before peak lunch and dinner rush?'
       },
       progress: {
         title: 'Done, pending and V2',
         meta: 'Plain-English build tracker',
         points: [
           ['Done today', 'Automated Swiggy, Zomato, and Petpooja data pullers, unified payout/report storage, Toing and Hyperpure split, granular ad header parsing, Schema Sentinel, and core dashboards.'],
-          ['Pending for V1', 'Weekly payout ad/discount persistence, Swiggy Ads daily puller, Pre-Month Approval ID + Live Payout Calculator, six Fraud Sentinels, Dual UE, 3 Views, and 7-Section PDF.'],
-          ['Planned for Next Version (V2+)', 'Platform-funded discount sharing (SDPO/ZDPO/100% platform-shared), Competitor Intelligence, Meeting MoM tracker, extra aggregators, and partner self-serve auto-close toggles.'],
-          ['Next steps', 'Complete Shubham Sahu discussion, walk through Swiggy and Zomato reports header by header, lock final views and automations, then build V1 in parallel.']
+          ['Pending for V1', 'Live order streaming + EOD reconciliation, weekly payout ad/discount persistence, Swiggy Ads daily puller, Pre-Month Approval ID + Live Payout Calculator, six Fraud Sentinels, C2P/P2O funnel, Dual UE, 3 Views, and 7-Section PDF.'],
+          ['Planned for Next Version (V2+)', 'Platform-funded discount sharing (SDPO/ZDPO), Competitor Intelligence, Meeting MoM tracker, extra aggregators, and tier packaging/pricing once live.'],
+          ['Next steps', 'Complete Shubham Sahu discussion, review every Swiggy & Zomato report header + lock every formula with the Founder, finalize views & automations, then build V1 in parallel.']
         ],
         prompt: 'Which Pending V1 module creates the strongest Day-1 reaction from restaurant owners?'
       }
@@ -791,52 +791,52 @@
         title: 'MarkXFoods: protecting restaurant margins on Swiggy and Zomato',
         points: [
           ['Built from ground reality', 'Combines insider Swiggy and Zomato operational playbooks to turn aggregator reporting in favor of restaurant owners.'],
-          ['Bi-directional symmetry', 'Every metric, ad bucket, discount rule, and fraud check discovered on Swiggy is replicated on Zomato, and vice versa.'],
-          ['Platform percentage and GST basis', 'Swiggy budgets and % calculations use Food GMV (+18% GST on fees/ads). Zomato uses Customer-Paid Value / CV (+18% GST).']
+          ['Bi-directional symmetry', 'Every metric, ad bucket, hygiene audit, and fraud check runs identically across both Swiggy and Zomato.'],
+          ['Single unified format', 'Everything builds in one clean format for V1; tier splits and pricing will be finalized only once the product is live.']
         ]
       },
       {
         section: 'Onboarding (1 of 3)',
-        title: 'Tier 1 onboarding: zero-friction kickoff',
+        title: 'Lead-first OTP signup: never lose an incoming partner',
         points: [
-          ['Parallel IDs', 'Each partner gets clean internal Merchant, Brand, and Outlet IDs mapped to their Swiggy and Zomato outlet IDs.'],
-          ['Mandatory working hours', 'Two-shift open/close timings and working days are captured upfront so offline monitoring knows real outages from closed kitchens.'],
-          ['Stage 1 Trial MoU', 'Dynamic clauses assembled by partner profile and signed via Email OTP before credential access begins. Auto-close stays dry-run during trial.']
+          ['Gate 1: Instant OTP ID', 'New clients create an ID using Email or Phone verified via OTP with zero heavy asks, capturing contact details for follow-up immediately.'],
+          ['Gate 2: Minimal self-entry', 'Clients enter only what is not in documents: Name, flexible multi-slot operating hours/days (e.g. 4am–12pm, 1pm–4pm, 7pm–1am next day), and Swiggy/Zomato logins.'],
+          ['No manual address mess', 'Address, PAN, GSTIN, and legal details are extracted strictly from uploaded documents on our end, after which we prepare and share the Trial MoU.']
         ]
       },
       {
         section: 'Onboarding (2 of 3)',
-        title: 'Tier 2 onboarding: POC readiness and Day-0 audit',
+        title: 'Automated POC Day-0 audit and symmetric hygiene checks',
         points: [
           ['Sibling outlet tagging', 'Every brand and outlet under a merchant is logged and tagged MANAGED YES or NO so monitoring runs strictly on managed kitchens.'],
           ['3 to 6 month Day-0 audit', 'Pulls historical Swiggy and Zomato payouts and orders to mark every legacy ad and discount as Continue or Revoke.'],
-          ['Organic Matrix gate', 'Cuisines, cost for two, packaging, photos, descriptions, and on-hold items are verified before spending money on ads.']
+          ['Symmetric hygiene (Both platforms)', 'Automated checks for Items on Hold, Images on Hold, Cuisines, Cost for Two, Packaging, and Team-Only original photos run on BOTH Swiggy and Zomato.']
         ]
       },
       {
         section: 'Onboarding (3 of 3)',
-        title: 'Mandatory Toing item-by-item price check',
+        title: 'Automation-first Toing item-by-item price verification',
         points: [
-          ['Why this is mandatory', 'Toing shares the same Swiggy outlet ID, and backend menu pricing defects often leave regular Swiggy prices as the base and bill the difference as a restaurant discount.'],
-          ['POC Day-1 checklist rule', 'Whenever an outlet is live on Toing, the assigned POC must verify every single item price on Toing against agreed pricing.'],
-          ['Ongoing protection', 'After onboarding, the sentinel continuously compares order base price against agreed Toing price to catch silent price drift.']
+          ['Why this is mandatory', 'Toing shares the same Swiggy outlet ID, and backend pricing defects often leave regular Swiggy prices as base and bill the cut as a restaurant discount.'],
+          ['Zero manual grunt work', 'POCs never check item prices manually; our automation compares every Toing item price against agreed pricing and flags exceptions for the POC to review.'],
+          ['Ongoing protection', 'After onboarding, the sentinel continuously watches value-channel orders so any silent base-price-as-discount defect triggers an instant red alert.']
         ]
       },
       {
         section: 'Ads and spends (1 of 2)',
-        title: 'Whole-sole Ads SPO across six billing buckets',
+        title: 'Whole-sole Ads SPO across six buckets (Swiggy and Zomato)',
         points: [
-          ['Inverting Ads RPO', 'Aggregators maximise CPC revenue per order (Ads RPO). MarkXFoods minimises whole-sole Ads SPO (Total Ad Spend divided by Delivered Orders).'],
-          ['Six exact sub-buckets', 'Total Ads SPO breaks cleanly into CPC, CBA, Unlimited (manual and automated recovery), Hyperboost (regular and elite), Top Picks, and Topical or Other.'],
-          ['Symmetric mapping', 'All Zomato ad products (BAU Ads, Manual CPC, BOS, SGM/GM1/GM2, Brand Tile, Extra Inventory Ads) map into the exact same six buckets.']
+          ['Inverting Ads RPO', 'Aggregators maximise CPC revenue per order. MarkXFoods minimises whole-sole Ads SPO (Total Ad Spend ÷ Delivered Orders).'],
+          ['Swiggy ad products (GMV + 18% GST)', 'CPC Ads, Search Ads (CBA), Unlimited Clicks, Automated UL Recovery, Ads Offer, Hyperboost/Elite, Top Picks, Topical, Try Outs, Brandverse.'],
+          ['Zomato ad products (CV + 18% GST)', 'BAU Ads (Daily CPC), Manual CPC, BOS (Search Boost), Singular GrowMax (SGM), GM1, GM2 (Baseline DRR + Incremental), Brand Tile, Extra Inventory Ads.']
         ]
       },
       {
         section: 'Ads and spends (2 of 2)',
-        title: 'Ads FOC credits and CPC click price inflation',
+        title: 'Ads FOC, Mid-Month Split Pacing and CPC click price inflation',
         points: [
-          ['Ads FOC kept separate', 'Free-of-cost ad credits (Ads FOC) are tracked separately from paid ad budgets so free credits never cause false overspend alerts.'],
-          ['CPC click price inflation', 'Tracks Effective CPC (CPC spend divided by clicks) daily and weekly to catch silent mid-month per-click price hikes.'],
+          ['Symmetric controls (Both platforms)', 'Ads FOC (free-of-cost credits) exclusion, Mid-Month Split Pacing (e.g. 1st–9th vs 10th–30th), and 0% zero-delivery tolerance apply to BOTH Swiggy and Zomato.'],
+          ['CPC click price inflation', 'Tracks Effective CPC (CPC spend ÷ clicks) daily and weekly to catch silent mid-month per-click price hikes.'],
           ['Locked thresholds', 'A 5 to 10% click price jump triggers a yellow watch; 10% or above triggers an immediate red alert.']
         ]
       },
@@ -844,63 +844,63 @@
         section: 'Discounts and offers',
         title: 'Discount tracking: V1 RDPO active vs V2 platform share',
         points: [
-          ['V1 active focus (RDPO)', 'Tracks restaurant-funded discount per order (RDPO) and RDGMV% from actual payout files. Drift of 1 to 2% is yellow; 3% or higher is red.'],
-          ['Weekend opt-in and post-revoke', 'Flags unapproved Friday-to-Sunday campaign opt-ins and coupons still active more than 24 hours after a revoke request (deep-dive queued with Shubham).'],
+          ['V1 active focus (RDPO)', 'Tracks restaurant-funded discount per order (RDPO) and RDGMV% from actual Swiggy & Zomato payouts. Drift of 1–2% is yellow; 3%+ is red.'],
+          ['Weekend opt-in and post-revoke', 'Flags unapproved Friday-to-Sunday campaign opt-ins and coupons still active >24 hours after revoke (deep-dive queued with Shubham).'],
           ['Planned for Next Version (V2)', 'Platform-funded discount share (SDPO, ZDPO, 100% Swiggy/Zomato shared discounts) is paused for V1 because partner portals do not expose platform share yet.']
         ]
       },
       {
-        section: 'Payouts tracking',
-        title: 'Actual payouts truth, LD checks and random deduction guard',
+        section: 'Payouts and settlement',
+        title: 'Actual payouts truth, Customer-Paid commission and Schema Sentinel',
         points: [
-          ['Commission, PG and LD checks', 'Separates Base Commission, Payment Gateway fee, 18% GST, Long Distance charges (> 7 km), Swiggy One/Pocket Hero/Bolt fees, and Zomato 30% fee capping.'],
-          ['Automatic random-deduction catch', 'A built-in Schema Sentinel automatically detects any new or unmapped deduction column in payout Excel files so zero surprise charges slip through.'],
-          ['Live Monthly Payout What-If Calculator', 'During pre-month planning, tweak RDGMV or Ads spend to auto-project next month bank payout using the last 3 months actual baseline (+18% GST).']
+          ['Commission on Customer Paid', 'Commission calculates strictly on Customer Paid (not Gross GMV) on both Swiggy and Zomato, with 18% GST, PG fee, and LD (>7 km) itemized.'],
+          ['Automatic random-deduction guard', 'Built-in Schema Sentinel detects any new or unmapped deduction column in Swiggy or Zomato payout sheets so zero surprise charges slip through.'],
+          ['Founder-Only Formula Law', 'Every calculation and the Live Monthly Payout What-If Calculator follow strictly the exact formulas approved by the Founder.']
         ]
       },
       {
         section: 'Fraud sentinels',
         title: 'Six tightened fraud sentinels (Swiggy and Zomato)',
         points: [
-          ['1. CPC click price inflation & 2. Month-end dumps', 'CPC click price: 5 to 10% yellow, 10%+ red. Month-end zero-delivery deductions: 0% tolerance red.'],
+          ['1. CPC click price inflation & 2. Month-end dumps', 'CPC click price: 5–10% yellow, 10%+ red. Month-end zero-delivery deductions: 0% tolerance red.'],
           ['3. Ads SPO cap & 4. Bundle refund aging', 'Ads SPO over approved plan (or Month N+1 Wk1 skimming / >2 stacked headers): 0% tolerance red. Bundle gap >5% or refund pending >7 days: red.'],
-          ['5. RDPO drift & 6. Toing / Weekend traps', 'RDPO drift: 1 to 2% yellow, 3%+ red. Toing price-as-discount (0% red), hidden commission > +4% (red), weekend opt-in or post-revoke > 24h (red).']
+          ['5. RDPO drift & 6. Value-channel / Weekend traps', 'RDPO drift: 1–2% yellow, 3%+ red. Value-channel price-as-discount (0% red), hidden commission > +4% (red), weekend opt-in or post-revoke >24h (red).']
         ]
       },
       {
         section: 'Consent lock',
         title: 'Pre-month consent flow and immutable Approval ID',
         points: [
-          ['22nd to 25th alignment', 'POC drafts next month Outlet by Platform by Construct budget (+18% GST, GMV for Swiggy / CV for Zomato) alongside the Live Payout What-If Calculator.'],
+          ['22nd to 25th alignment', 'POC drafts next month Outlet × Platform × Construct budget (+18% GST) alongside the Live Payout What-If Calculator (seeded from last 3 months actuals).'],
           ['Four automated sanity checks', 'Checks contract margin target, Organic Hygiene status, 3-month burn drift, and auto-locks every unlisted ad construct to 0 rs.'],
           ['Partner sign-off', 'Partner approves via OTP or portal click, locking an immutable Approval ID. Any breach spawns a tracked Dispute Ticket ID.']
         ]
       },
       {
-        section: 'Continuous monitoring',
-        title: '15-minute auto-close shield and live intraday tracking',
+        section: 'Live tracking',
+        title: 'Live order capture, end-of-day closure and auto-close shield',
         points: [
-          ['15-minute or 2-order auto-close', 'Fires T=0 alert on live unconsented discount or price tampering and pauses automatically at 15 min or 2nd order (per Outlet × Platform toggle).'],
-          ['Live Outlets Monitor & Holiday Closures', 'Tracks online/offline status during declared 2-shift working hours with Full-Day and Time-Slot planned closure suppression.'],
-          ['Expanding with Shubham next', 'Live frontend activity capture, live intraday projection cards, and live item/outlet availability tracker are queued for Shubham Sahu deep-dive next.']
+          ['Live order capture (Operating hours)', 'Continuously captures live orders across all platforms during functioning hours with deduplication safeguards so no order is ever multi-scraped.'],
+          ['Once-daily EOD re-check', 'After the outlet closes for the day, a final automated order-level re-check compares against captured live orders to catch any missed updates and close the day.'],
+          ['15-min / 2-order Auto-Close', 'Circuit breaker lets partners choose ITEM_LEVEL (pause affected item) or OUTLET_LEVEL (pause outlet) per platform. Expanded live tracking & projection cards queued with Shubham.']
         ]
       },
       {
-        section: 'Restaurant side',
-        title: 'Restaurant view: built for owners and store managers',
+        section: 'Restaurant view',
+        title: 'Restaurant view: owners, store managers and C2P/P2O funnel',
         points: [
           ['Five daily anchors', 'Compare yesterday against Day-2, Same Day Last Week (SDLW), Same Day Last-to-Last Week (SDLLW), and Same Day Last Month, plus WoW and MoM.'],
-          ['Universal toggles', 'Switch Swiggy only, Zomato only, or Both in one go, and filter by Brand or single Outlet with zero data leakage.'],
-          ['Clear financial lens', 'View Food GMV, Customer Paid, Net Bank Settlement, 6-bucket Ads SPO, RDPO, 3-Benchmark Burn %, and per-order Restaurant UE.']
+          ['Payment funnel (C2P & P2O)', 'Extended funnel I2M → M2C → C2P (Cart to Payment) → P2O (Payment to Order) pinpoints high packaging charges when Cart-to-Payment drops.'],
+          ['Universal toggles & Res UE', 'Switch Swiggy, Zomato, or Both in one go, filter by Brand or Outlet with zero leakage, and view per-order Restaurant UE.']
         ]
       },
       {
-        section: 'MarkX POC view',
-        title: 'POC view: built for MarkX Account Managers',
+        section: 'POC view',
+        title: 'POC view: automation-first workspace for Account Managers',
         points: [
           ['Scoped portfolio', 'Filter strictly across assigned Merchants, Brands, Outlets, and Platforms.'],
-          ['Daily operations', 'Live Outlets Monitor, Holiday Closure slots, Inline RCA & Actioning next to sales drops, and Menu Hygiene (on-hold items/photos).'],
-          ['Audit queues', '3-Tier Data-Health queue (High, Medium, Low) and Dispute Ticket recovery ledger (Over-Deducted → Disputed → Credited → Pending).']
+          ['Live monitor & Holiday closures', 'Live Outlets Monitor with Time-Level and Day-Level random holiday/closure slots so planned shutdowns never fire false alerts.'],
+          ['Automation queues', 'Run automated Toing price & menu hygiene checks (both platforms), log Inline RCA notes, triage 3-Tier Data-Health alerts, and track Dispute Tickets.']
         ]
       },
       {
@@ -917,7 +917,7 @@
         title: 'Seven-section monthly brand report',
         points: [
           ['Owner-first pacing', 'Cover page shows Combined GMV, Orders, and AOV, keeping Burn % off Page 1 so owners review growth and cash first.'],
-          ['Complete operational story', 'Includes Brand Overview, Platform MoM, Quality/FOR/Cancellations/Reviews ("What Customers Are Saying"), Top Categories & Add-Ons, Clean P&L, Insights, and Glossary.'],
+          ['Complete operational story', 'Includes Brand Overview (NSPD), Platform MoM, Quality/FOR/Cancellations/Reviews ("What Customers Are Saying"), Top Categories & Add-Ons, Clean P&L, Insights, and Glossary.'],
           ['Safe delivery channels', 'Email Pack (0 rs), 1-to-1 Official WhatsApp Utility PDF (<5 MB), or Telegram Group Bot (0 rs).']
         ]
       },
@@ -925,7 +925,7 @@
         section: 'Unit economics',
         title: 'Dual Unit Economics (Res UE and Our UE)',
         points: [
-          ['Restaurant Side UE (Res UE)', 'Food GMV minus RDPO, Commission/PG/GST, Ads SPO, Packaging, Food Cost, and Penalties equals true net bank contribution per order.'],
+          ['Restaurant Side UE (Res UE)', 'True per-order net bank profit after restaurant discounts, Customer-Paid commission/PG/GST, Ads SPO, packaging, food cost, and penalties.'],
           ['MarkXFoods Side UE (Our UE)', 'Client fee revenue minus POC bandwidth cost and infra/messaging cost equals net margin per POC and per client.'],
           ['Clean burn context', 'Three-benchmark rolling burn compares Current MTD against Last 3 Payouts average and Last 3 Months average, excluding Hyperpure and Packaging Material.']
         ]
@@ -935,8 +935,8 @@
         title: 'What is Done today vs Pending for V1 vs Planned for V2',
         points: [
           ['Done today', 'Automated Swiggy, Zomato, and Petpooja data pullers, unified payout/report storage, Toing & Hyperpure split, granular ad header parsing, Schema Sentinel, and core dashboards.'],
-          ['Pending for V1', 'Weekly ad/discount persistence, Swiggy Ads daily puller, Pre-Month Approval ID + Live Payout Calculator, six Fraud Sentinels, Dual UE, 3-View RBAC, and 7-Section PDF.'],
-          ['Planned for V2', 'Platform-funded discount share (SDPO/ZDPO), Competitor Intelligence, Meeting MoM tracker, extra aggregators, and partner self-serve auto-close toggles.']
+          ['Pending for V1', 'Live order streaming + EOD closure check, weekly ad/discount persistence, Swiggy Ads daily puller, Pre-Month Approval ID + Live Payout Calculator, C2P/P2O funnel, six Fraud Sentinels, Dual UE, 3 Views, and 7-Section PDF.'],
+          ['Planned for V2', 'Platform-funded discount share (SDPO/ZDPO), Competitor Intelligence, Meeting MoM tracker, extra aggregators, and tier packaging/pricing once live.']
         ]
       },
       {
@@ -944,7 +944,7 @@
         title: 'Shubham discussion, header-by-header review and V1 build',
         points: [
           ['Step 1: Shubham Sahu discussion', 'Deep-dive on live frontend activity tracking, live projection cards, live item/outlet tracker, and weekend opt-in rules.'],
-          ['Step 2: Report-by-report review', 'Confirm every Swiggy and Zomato report header, exact formula, final view layout, and data-update automation.'],
+          ['Step 2: Report & formula sign-off', 'Confirm every Swiggy & Zomato report header, lock every formula strictly with the Founder, and finalize views & automations.'],
           ['Step 3: Day-on-day plan & V1 build', 'Lock the day-on-day execution plan and build all pending V1 modules in parallel. Log feedback in Reviewer notes.']
         ]
       }
@@ -964,28 +964,28 @@
     const SUB_TABS = ['raj', 'harsh', 'onboarding', 'ads', 'discounts', 'payouts', 'automations', 'restaurant', 'poc', 'monitoring', 'glossary', 'calcs', 'status', 'feedback'];
     const MOBILE_LEAVES = {
       onboarding: [
-        'Parallel Dual-IDs (Toing = Swiggy ID) + 2-shift working hours',
-        'Mandatory POC item-by-item Toing price verification',
-        'Stage 1/2 OTP MoU + 3-6 mo Day-0 audit + Organic Matrix gate'
+        'Lead-first Email/Phone OTP signup + multi-slot hours (no manual address)',
+        'Automated Toing item-by-item price check (POC runs & analyzes)',
+        'Docs-extracted setup + Trial MoU + 3-6 mo audit + Organic Matrix'
       ],
       dashboards: [
-        'Restaurant View: 5 daily anchors + Swiggy/Zomato/Both + Res UE',
+        'Restaurant View: 5 daily anchors + C2P/P2O funnel + Res UE',
         'POC View: Live Monitor + Holiday slots + Inline RCA + Data-Health',
-        'Super View: POC Rankings + Our UE + 7-Section Monthly Brand PDF'
+        'Super View: POC Rankings + Our UE + 7-Section PDF (single format)'
       ],
       tracking: [
-        'Whole-sole Ads SPO (6 buckets) + Ads FOC excluded from paid caps',
-        'RDPO active in V1 (SDPO/ZDPO platform share parked for V2)',
-        'Live Monthly Payout What-If Calculator + Schema Sentinel + 18% GST'
+        'Ads SPO (6 buckets) + Ads FOC + Split Pacing (both platforms)',
+        'Commission on Customer Paid · RDPO in V1 (platform share in V2)',
+        'Live Payout What-If Calculator (Founder-approved math) + Schema Sentinel'
       ],
       alerts: [
         'CPC Click Price Inflation (5-10% watch / 10%+ red) + 0% month-end dump',
-        'Pre-Month Approval ID + 15-min/2-order Auto-Close + Dispute Ledger',
-        'Shubham deep-dive: Live frontend tracking, projection cards, item monitor'
+        'Live Order Capture (deduped) + Once-daily EOD re-check & closure',
+        '15-min/2-order Auto-Close + Shubham live tracking & projection cards'
       ],
       progress: [
         'Done: Scrapers, Toing/Hyperpure split, Schema Sentinel, core views',
-        'Pending V1: Weekly ad persistence, Swiggy Ads puller, 6 Sentinels, PDF',
+        'Pending V1: Live order feed + EOD check, Swiggy Ads, 6 Sentinels, PDF',
         'Planned V2: Platform discount share, Competitor Intel, MoM, extra apps'
       ]
     };
@@ -1075,20 +1075,19 @@
     }
 
     function updateCalc() {
-      const plat = document.getElementById('c-plat').value;
       const gmv = parseFloat(document.getElementById('c-gmv').value) || 0;
       const rdPct = parseFloat(document.getElementById('c-rd').value) || 0;
       const adsBase = parseFloat(document.getElementById('c-ads').value) || 0;
       const commPct = parseFloat(document.getElementById('c-comm').value) || 0;
 
       const rdAmt = gmv * (rdPct / 100);
-      const basis = plat === 'swiggy' ? gmv : Math.max(0, gmv - rdAmt);
-      const commIncGst = basis * (commPct / 100) * 1.18;
+      const custPaid = Math.max(0, gmv - rdAmt);
+      const commIncGst = custPaid * (commPct / 100) * 1.18;
       const adsIncGst = adsBase * 1.18;
       const estPayout = Math.max(0, gmv - rdAmt - commIncGst - adsIncGst);
-      const realPct = basis > 0 ? (estPayout / basis) * 100 : 0;
+      const realPct = custPaid > 0 ? (estPayout / custPaid) * 100 : 0;
 
-      document.getElementById('o-basis').textContent = `₹${Math.round(basis).toLocaleString('en-IN')}`;
+      document.getElementById('o-basis').textContent = `₹${Math.round(custPaid).toLocaleString('en-IN')}`;
       document.getElementById('o-payout').textContent = `₹${Math.round(estPayout).toLocaleString('en-IN')}`;
       document.getElementById('o-real').textContent = `${realPct.toFixed(1)}%`;
     }
@@ -1140,33 +1139,33 @@
         el.innerHTML = `
           <div class="section-head">
             <h2>Onboarding and setup</h2>
-            <span class="meta-mono">3-tier zero-friction flow across Swiggy, Zomato and POS</span>
+            <span class="meta-mono">Lead-first zero-friction signup across Swiggy, Zomato and POS</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Stage</th><th>What happens</th><th>Owner</th></tr></thead>
               <tbody>
-                <tr><td>Tier 1: First-Go Intake</td><td>Legal name, PAN (GSTIN optional), Brand &amp; Outlet address, <strong>mandatory 2-shift working hours</strong>, Stage 1 Trial MoU (Email OTP e-sign), secure Swiggy/Zomato logins, and Circuit Breaker preference.</td><td>Partner + Founder</td></tr>
-                <tr><td>First Login &amp; Dual-IDs</td><td>Maps internal Merchant, Brand, and Outlet IDs to external Swiggy &amp; Zomato RIDs (Toing always shares the Swiggy RID) and adds MarkX Master Manager access on both platforms.</td><td>Automated + Team</td></tr>
-                <tr><td>Tier 2: Day-0 Audit &amp; Sibling Tagging</td><td>Tag all sibling outlets (MANAGED YES/NO) and run a 3 to 6 month 4-feed payout &amp; order audit on both Swiggy and Zomato to mark every legacy ad &amp; discount as Continue or Revoke.</td><td>Mapped POC</td></tr>
-                <tr><td>Strategy Meeting &amp; 7-Gate Check</td><td>Log partner mindset (Payout-Centric 50–55% vs Growth-Centric), 3/6-month plan, active Flash Sales check, and Team-Only original menu photos.</td><td>Mapped POC</td></tr>
-                <tr><td>Stage 2 Commercial MoU</td><td>Signed via OTP when upgrading to paid tier; unlocks live 15-min/2-order Auto-Close Shield. All deletions require Founder approval.</td><td>Partner + Founder</td></tr>
+                <tr><td>Gate 1: Instant OTP ID</td><td>New partner signs up with <strong>Email or Phone verified via OTP</strong> — zero heavy asks upfront so we always capture contact details and never lose an incoming lead.</td><td>Partner (30 sec)</td></tr>
+                <tr><td>Gate 2: Minimal Input + Docs</td><td>Partner enters ONLY what is not in documents: <strong>Name</strong>, <strong>custom multi-slot working hours &amp; days</strong> (e.g. 4am–12pm, 1pm–4pm, 7pm–1am next day), and <strong>Swiggy/Zomato logins</strong> + uploads docs. <strong>No manual address fields</strong> (Address, PAN, GSTIN are pulled strictly from uploaded docs).</td><td>Partner</td></tr>
+                <tr><td>Gate 3: Backend Setup &amp; Trial MoU</td><td>Our team extracts doc details, maps Parallel Dual-IDs (Toing = Swiggy ID), sets up Master Manager access, prepares the <strong>Trial MoU</strong>, and shares it.</td><td>MarkXFoods Team</td></tr>
+                <tr><td>Day-0 Audit &amp; Sibling Tagging</td><td>Tag all sibling outlets (MANAGED YES/NO) and run automated 3–6 month payout &amp; order audit on both Swiggy and Zomato to mark legacy ads &amp; discounts Continue or Revoke.</td><td>Mapped POC (Automated)</td></tr>
+                <tr><td>Strategy Meeting &amp; Auto-Close Pref</td><td>Log partner mindset (Payout-Centric 50–55% vs Growth-Centric), 3/6-month plan, Team-Only original photos, and <strong>Circuit Breaker preference</strong> (whether auto-pause turns off just the affected item or the whole outlet per platform).</td><td>Mapped POC</td></tr>
               </tbody>
             </table>
           </div>
           <div class="two-col" style="margin-top:16px;">
             <div class="col-block">
-              <h3>Swiggy Day-1 POC Checklist</h3>
+              <h3>Swiggy Day-1 Automated POC Checks</h3>
               <ul>
-                <li><strong>Mandatory Toing Item Price Check:</strong> If live on Toing, verify every single item price on Toing against agreed pricing.</li>
-                <li>Auto-detect Toing status (Live / Paused / Not Live) from payout files.</li>
-                <li>Log Swiggy POC contact and audit Cuisines, Cost for Two, Packaging, and Menu/Photo/Addon/Combo scores.</li>
+                <li><strong>Automated Toing Item-Price Audit:</strong> POC runs our automation (never manual!) to compare every Toing item price vs agreed price and reviews flagged mismatches.</li>
+                <li><strong>Items &amp; Images on Hold Audit:</strong> Auto-pull rejected/pending items &amp; photos on Swiggy alongside Cuisines, Cost for Two, Packaging, and Menu/Photo/Addon/Combo scores.</li>
+                <li>Auto-detect Toing status (Live / Paused / Not Live) and log Swiggy POC contact.</li>
               </ul>
             </div>
             <div class="col-block">
-              <h3>Zomato Day-1 POC Checklist</h3>
+              <h3>Zomato Day-1 Automated POC Checks</h3>
               <ul>
-                <li><strong>Items &amp; Images on Hold Audit:</strong> Pull rejected/on-hold dishes and photos with exact rejection reasons immediately.</li>
+                <li><strong>Items &amp; Images on Hold Audit:</strong> Auto-pull rejected/on-hold dishes and photos with exact rejection reasons immediately.</li>
                 <li>Auto-detect Hyperpure status (Yes / No) and verify POS integration (Petpooja, Rista, or UrbanPiper).</li>
                 <li>Log Zomato POC contact, verify Original Photoshoot (no stock photos), and track First 15–20 Ratings milestone for New outlets.</li>
               </ul>
@@ -1176,7 +1175,7 @@
         el.innerHTML = `
           <div class="section-head">
             <h2>Ads and spends</h2>
-            <span class="meta-mono">Equal Swiggy (GMV basis) &amp; Zomato (CV basis) tracking + 18% GST</span>
+            <span class="meta-mono">Equal Swiggy (GMV basis) &amp; Zomato (CV basis) + 18% GST · Identical controls on both</span>
           </div>
           <div class="two-col" style="margin-bottom:16px;">
             <div class="col-block">
@@ -1184,7 +1183,7 @@
               <ul>
                 <li><strong>CPC &amp; Search:</strong> CPC Ads / Cost Per Click, Search Ads (CBA).</li>
                 <li><strong>High-Risk Bundles:</strong> Unlimited Clicks, Automated UL Recovery, Ads Offer, Hyperboost, Hyperboost Elite, Top Picks, Topical, Try Outs, Brandverse.</li>
-                <li><strong>Controls:</strong> Ads FOC credits tracked separately; CPC Click Price Inflation (5–10% Yellow / 10%+ Red); 0% tolerance on month-end zero-delivery dumps.</li>
+                <li><strong>Symmetric Controls:</strong> Ads FOC excluded from paid caps, Mid-Month Split Pacing (e.g. 1st–9th vs 10th–30th), CPC Click Price Inflation (5–10% Yel / 10%+ Red), and 0% zero-delivery dump tolerance.</li>
               </ul>
             </div>
             <div class="col-block">
@@ -1192,7 +1191,7 @@
               <ul>
                 <li><strong>CPC &amp; Search:</strong> BAU Ads (Daily CPC with segment &amp; slot tags), Manual CPC, BOS (Dish/Category Search Boost).</li>
                 <li><strong>GrowMax &amp; Packs:</strong> Singular GrowMax (SGM), GM1, <strong>GM2</strong> (Baseline = DRR × 31, X% on baseline + Y% on incremental sales + Chain Level rollup), Brand Tile, Extra Inventory Ads.</li>
-                <li><strong>Controls:</strong> Ads FOC excluded from paid caps; Mid-Month Split Pacing (e.g. 1st–9th vs 10th–30th with pacer); identical 0% tolerance on over-billing or zero-delivery deductions.</li>
+                <li><strong>Symmetric Controls:</strong> Ads FOC excluded from paid caps, Mid-Month Split Pacing (e.g. 1st–9th vs 10th–30th), CPC Click Price Inflation (5–10% Yel / 10%+ Red), and 0% zero-delivery dump tolerance.</li>
               </ul>
             </div>
           </div>
@@ -1223,14 +1222,14 @@
               <h3>Swiggy Discounts (Basis: Food GMV)</h3>
               <ul>
                 <li><strong>Tracked in V1:</strong> Restaurant Promo, Freebies, Flat Off, Swiggy One Exclusive Offer (EO), and Restaurant Discount Share [3a+3b].</li>
-                <li><strong>Leakage Checks:</strong> RDPO drift (±1–2% Yellow / 3%+ Red), Toing base-price-as-discount trap (0% Red), Weekend auto-opt-in &amp; post-revoke &gt;24h.</li>
+                <li><strong>Leakage Checks:</strong> RDPO drift (±1–2% Yellow / 3%+ Red), Toing base-price-as-discount check (0% Red), Weekend auto-opt-in &amp; post-revoke &gt;24h.</li>
               </ul>
             </div>
             <div class="col-block">
               <h3>Zomato Discounts (Basis: Customer Paid / CV)</h3>
               <ul>
                 <li><strong>Tracked in V1:</strong> Restaurant Promo, BOGO, Freebies, Zomato Gold, Brand Pack &amp; Others, Smart Promos (capped % burn), Smart Codes across segments (All, New, Repeat, Lapsed), and MOV ladders.</li>
-                <li><strong>Leakage Checks:</strong> Identical RDPO drift (±1–2% Yellow / 3%+ Red), value-channel price-as-discount check, Weekend auto-opt-in &amp; post-revoke &gt;24h.</li>
+                <li><strong>Leakage Checks:</strong> Identical RDPO drift (±1–2% Yellow / 3%+ Red), value-channel price-as-discount check (flags when a budget sub-channel bills a menu price cut as a restaurant discount), Weekend auto-opt-in &amp; post-revoke &gt;24h.</li>
               </ul>
             </div>
           </div>
@@ -1240,7 +1239,7 @@
               <tbody>
                 <tr><td>RDPO &amp; RDGMV % (Restaurant Funded)</td><td>Tracked 100% from actual Swiggy &amp; Zomato payout ledgers against locked monthly plan.</td><td><span class="sev-amber">±1–2% Yellow</span> <span class="sev-red">3%+ Red</span></td></tr>
                 <tr><td>Weekend Opt-In &amp; Post-Revoke</td><td>Detects unapproved Fri evening to Sun night activations and coupons still firing &gt;24h after revoke. <em>(Deep-dive in Shubham discussion.)</em></td><td><span class="sev-red">0% tolerance Red</span></td></tr>
-                <tr><td>Sub-Platform Price-as-Discount Trap</td><td>Flags when regular menu price stays as base and the value-channel price cut (Toing / Zomato value programs) is billed as a restaurant discount.</td><td><span class="sev-red">0% tolerance Red</span></td></tr>
+                <tr><td>Value-Channel Price-as-Discount Check</td><td>Flags when regular menu price stays as base (e.g. ₹100) and a budget channel price (e.g. ₹69 on Toing or Zomato value channels) is billed as a ₹31 restaurant discount.</td><td><span class="sev-red">0% tolerance Red</span></td></tr>
                 <tr><td>SDPO / ZDPO &amp; 100% Platform-Shared</td><td>Neither Swiggy nor Zomato exposes their own funded discount share in partner dashboards today. Paused for V1 until a reliable source is established.</td><td><span class="sev-muted">Planned Next Version</span></td></tr>
               </tbody>
             </table>
@@ -1249,85 +1248,80 @@
         el.innerHTML = `
           <div class="section-head">
             <h2>Payouts and settlement</h2>
-            <span class="meta-mono">Actual settlements as 100% truth + automatic random deduction guard</span>
+            <span class="meta-mono">Commission on Customer Paid · Actual settlements as 100% truth</span>
           </div>
           <div class="two-col">
             <div class="col-block">
               <h3>Commission, LD &amp; fee breakdown</h3>
               <ul>
+                <li><strong>Commission Basis (Both Platforms):</strong> Commission calculates strictly on <strong>Customer Paid</strong> (not Gross GMV) + 18% GST.</li>
                 <li><strong>Swiggy:</strong> Base commission, Payment Collection fee, 18% GST, Long Distance charges (&gt; 7 km), Swiggy One, Pocket Hero, Bolt, and Call Center fees.</li>
                 <li><strong>Zomato:</strong> Base service fee, Payment Mechanism fee, 18% tax, 30% fee capping discount, Long Distance enablement fee (&gt; 7 km), and Express fee.</li>
-                <li><strong>Clean exclusions:</strong> Hyperpure COGS (Zomato) and Packaging Material (Swiggy) stay outside Burn % and show separately.</li>
-                <li><strong>Toing segregation:</strong> Swiggy Main and Toing orders, discounts, commissions, and payouts are always split cleanly.</li>
+                <li><strong>Clean exclusions &amp; splits:</strong> Hyperpure COGS (Zomato) and Packaging Material (Swiggy) stay outside Burn %; Swiggy Main and Toing split cleanly.</li>
               </ul>
             </div>
             <div class="col-block">
               <h3>Random deductions &amp; recovery ledger</h3>
               <ul>
-                <li><strong>Schema Sentinel (Built):</strong> Automatically catches any new, random, or unmapped deduction column in payout Excels so zero surprise charges slip through.</li>
+                <li><strong>Schema Sentinel (Built):</strong> Automatically catches any new, random, or unmapped deduction column in Swiggy or Zomato payout Excels so zero surprise charges slip through.</li>
                 <li><strong>Weekly persistence upgrade (V1):</strong> Save weekly ad and discount detail rows (not just monthly) for real-time mid-month pacing.</li>
-                <li><strong>3-Benchmark Burn Context:</strong> Always compare Current MTD Burn % vs Avg (Last 3 Payouts) vs Avg (Last 3 Months).</li>
-                <li><strong>Dispute Ticket Ledger:</strong> Tracks Over-Deducted ₹ → Disputed ₹ → Credited ₹ → Pending Recovery ₹.</li>
+                <li><strong>3-Benchmark Burn Context:</strong> Compare Current MTD Burn % vs Avg (Last 3 Payouts) vs Avg (Last 3 Months).</li>
+                <li><strong>Dispute Ticket Ledger:</strong> Gives every overcharge a Ticket ID tracking Over-Deducted ₹ → Disputed ₹ → Refund Credited ₹ → Pending Recovery ₹.</li>
               </ul>
             </div>
           </div>
 
           <div class="calc-box">
-            <h3>Live monthly payout approximation (preview concept)</h3>
-            <p class="meta-mono" style="margin:4px 0 12px;">In the live app this auto-fills from the outlet's last 3 months actual baseline. Try tweaking inputs below:</p>
+            <h3>Live monthly payout approximation (illustrative preview)</h3>
+            <p class="meta-mono" style="margin:4px 0 12px;">Commission runs on Customer Paid (GMV − Discount). Final production formulas will be locked strictly by the Founder using the outlet's last 3 months baseline:</p>
             <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
-              <label class="field">Platform basis
-                <select id="c-plat" onchange="updateCalc()">
-                  <option value="swiggy">Swiggy (GMV basis)</option>
-                  <option value="zomato">Zomato (CV basis)</option>
-                </select>
-              </label>
               <label class="field">Projected Food GMV (₹)
                 <input id="c-gmv" type="number" value="500000" oninput="updateCalc()" />
               </label>
               <label class="field">Planned RDGMV %
-                <input id="c-rd" type="number" value="12" step="0.5" oninput="updateCalc()" />
+                <input id="c-rd" type="number" value="10" step="0.5" oninput="updateCalc()" />
               </label>
               <label class="field">Planned Ads Base (₹)
-                <input id="c-ads" type="number" value="25000" oninput="updateCalc()" />
+                <input id="c-ads" type="number" value="20000" oninput="updateCalc()" />
               </label>
               <label class="field">Commission + PG %
                 <input id="c-comm" type="number" value="22" step="0.5" oninput="updateCalc()" />
               </label>
             </div>
             <div class="calc-grid">
-              <div class="calc-stat"><div class="lbl">Effective % Basis</div><div id="o-basis" class="val">₹5,00,000</div></div>
-              <div class="calc-stat"><div class="lbl">Approx. Net Bank Payout</div><div id="o-payout" class="val">₹2,80,700</div></div>
-              <div class="calc-stat"><div class="lbl">Est. Realization %</div><div id="o-real" class="val">56.1%</div></div>
+              <div class="calc-stat"><div class="lbl">Customer Paid (Comm Basis)</div><div id="o-basis" class="val">₹4,50,000</div></div>
+              <div class="calc-stat"><div class="lbl">Approx. Net Bank Payout</div><div id="o-payout" class="val">₹3,09,580</div></div>
+              <div class="calc-stat"><div class="lbl">Est. Realization (% of CV)</div><div id="o-real" class="val">68.8%</div></div>
             </div>
           </div>`;
         updateCalc();
       } else if (activeSubTab === 'automations') {
         el.innerHTML = `
           <div class="section-head">
-            <h2>Reports, data updates and automations</h2>
-            <span class="meta-mono">Every feed: headers pulled today vs missing/planned</span>
+            <h2>Reports, live order capture and automations</h2>
+            <span class="meta-mono">Continuous intraday order capture + once-daily EOD reconciliation + scheduled feeds</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Feed / Report</th><th>Already pulled</th><th>Missing / Planned</th><th>Cadence</th></tr></thead>
               <tbody>
-                <tr><td>Swiggy Payouts</td><td>Order GMV, Packaging, Restaurant Discount Share, Swiggy One EO, Commission, PG, GST, TDS/TCS, LD, Toing split, all granular Ad headers, Bank UTR, Schema Sentinel</td><td>Persist weekly ad/discount rows; Toing agreed price lookup; Platform discount share (V2)</td><td>Weekly + Monthly</td></tr>
+                <tr><td>Live Order Tracking System</td><td>Past order scrapers built</td><td><strong>Continuous live order capture</strong> across all platforms during functioning hours (with deduplication safeguards to prevent multi-scraping) + <strong>once-daily end-of-day re-check</strong> after outlet close to reconcile and close the day</td><td>Live intraday + Daily EOD</td></tr>
+                <tr><td>Swiggy Payouts</td><td>Order GMV, Packaging, Restaurant Discount Share, Swiggy One EO, Commission, PG, GST, TDS/TCS, LD, Toing split, granular Ad headers, Bank UTR, Schema Sentinel</td><td>Persist weekly ad/discount rows; automated Toing agreed-price check; Platform discount share (V2)</td><td>Weekly + Monthly</td></tr>
                 <tr><td>Zomato Payouts</td><td>Order GMV, Customer Paid (CV), Promo &amp; BOGO/Gold discounts, Service/PG fees, GST 9(5), TDS/TCS, LD, Hyperpure, Extra Inventory Ads, Growth deductions, Schema Sentinel</td><td>Persist weekly ad/discount rows; Zomato discount summary tab; Platform discount share (V2)</td><td>Weekly + Monthly</td></tr>
-                <tr><td>Daily Business Reports</td><td>Sales, Orders, AOV, Impressions, Menu Opens, Carts, Placed Orders, lumped Ad Spend, Ratings, KPT, Online %, Menu/Photo scores</td><td>Split Ad Spend into 6 buckets + Ads FOC; Item Availability %; FOR/MFR accuracy; Written review themes</td><td>Daily automated</td></tr>
+                <tr><td>Daily Business Reports</td><td>Sales, Orders, AOV, Impressions, Menu Opens, Carts, Placed Orders, lumped Ad Spend, Ratings, KPT, Online %, Menu/Photo scores</td><td>Add <strong>C2P &amp; P2O payment funnel</strong>; split Ad Spend into 6 buckets + Ads FOC; Item Availability %; FOR/MFR; Written review themes</td><td>Daily automated</td></tr>
                 <tr><td>Ads Campaigns</td><td>Zomato Ads Central (Campaign, Impressions, Clicks, Spend, Sales, ROI, Segments)</td><td>Build dedicated Swiggy Ads daily click &amp; impression puller for CPC Click Price Sentinel</td><td>Daily automated</td></tr>
-                <tr><td>Menus &amp; POS</td><td>Swiggy menu, Zomato full menu, Petpooja items, variations &amp; area prices</td><td>Items/Images on Hold (both platforms), Manual Dish Costing, Rista &amp; UrbanPiper adapters</td><td>On-change + Daily</td></tr>
+                <tr><td>Menus &amp; POS</td><td>Swiggy menu, Zomato full menu, Petpooja items, variations &amp; area prices</td><td>Items &amp; Images on Hold (<strong>both Swiggy &amp; Zomato</strong>), Manual Dish Costing, Rista &amp; UrbanPiper adapters</td><td>On-change + Daily</td></tr>
               </tbody>
             </table>
           </div>
           <div class="review-box">
-            <strong>Data Integrity Automations:</strong> Automated <strong>DPDP PII stripping</strong> removes customer phone/IDs on order ingest. <strong>Weighted-Totals-Only math</strong> prevents averaged-percentage errors. The <strong>3-Tier Data-Health Queue (High/Medium/Low)</strong> catches duplicate, missing, or unmapped records automatically.
+            <strong>Data Safety &amp; Quality:</strong> Automated <strong>DPDP PII stripping</strong> removes customer names/phones/IDs on order ingest (India DPDP Act). <strong>Weighted-Totals-Only math</strong> prevents averaged-percentage errors. The <strong>3-Tier Data-Health Queue</strong> sorts missing/conflicting synced data into High, Medium, and Low priority automatically.
           </div>`;
       } else if (activeSubTab === 'restaurant') {
         el.innerHTML = `
           <div class="section-head">
-            <h2>Restaurant side reports and features</h2>
-            <span class="meta-mono">Partner Owner (Admin) and Outlet Manager (User)</span>
+            <h2>Restaurant view (single unified format)</h2>
+            <span class="meta-mono">Partner Owner (Admin) and Outlet Manager (User) · Pricing/tiers decided once live</span>
           </div>
           <div class="two-col">
             <div class="col-block">
@@ -1335,16 +1329,15 @@
               <ul>
                 <li><strong>Universal Toggles:</strong> Own Brands, single Outlet, Swiggy only, Zomato only, or <strong>Both in One Go</strong> (zero sibling leakage).</li>
                 <li><strong>5 Daily Anchors:</strong> Day-1, Day-2, SDLW (Same Day Last Week), SDLLW (2 weeks ago), Same Day Last Month, plus WoW &amp; MoM.</li>
-                <li><strong>Financial &amp; Ops Panels:</strong> Food GMV, OPD, AOV, Realization %, 6-bucket Ads SPO, RDPO, Funnel (I2M/M2C/M2O), KPT, FOR/MFR, Ratings &amp; Reviews.</li>
-                <li><strong>Restaurant UE (Res UE):</strong> True per-order net bank profit after food cost, discounts, ads, commissions, and penalties.</li>
-                <li><strong>Pre-Month Consent:</strong> Review live payout projections and approve monthly ad/discount caps via OTP.</li>
+                <li><strong>Extended Payment Funnel:</strong> <strong>I2M → M2C → C2P (Cart to Payment) → P2O (Payment to Order)</strong> — immediately flags high packaging charges whenever Cart-to-Payment drops.</li>
+                <li><strong>Financial &amp; Ops Panels:</strong> Food GMV, NSPD (Net Sales Post Discount), OPD, AOV, Realization %, 6-bucket Ads SPO, RDPO, KPT, FOR/MFR, Ratings &amp; Reviews, and per-order <strong>Restaurant UE</strong>.</li>
               </ul>
             </div>
             <div class="col-block">
               <h3>7-Section Monthly Brand PDF Report</h3>
               <ul>
                 <li><strong>1. Cover:</strong> Combined GMV, Orders, AOV (Burn % kept off Page 1).</li>
-                <li><strong>2. Brand Overview:</strong> NSPD, Swiggy vs Zomato split bar, OPD/AOV/Burn trend.</li>
+                <li><strong>2. Brand Overview:</strong> NSPD (Net Sales Post Discount), Swiggy vs Zomato split bar, OPD/AOV/Burn trend.</li>
                 <li><strong>3. Platform Comparison &amp; MoM:</strong> Store-level splits and MoM growth %.</li>
                 <li><strong>4. Quality &amp; Reviews:</strong> KPT, Online %, FOR/MFR, Cancellations (₹ + reasons), Star Ratings vs Written Reviews.</li>
                 <li><strong>5. Top Categories &amp; Add-Ons:</strong> Category share % and Add-on ₹ revenue.</li>
@@ -1353,20 +1346,20 @@
               </ul>
             </div>
           </div>
-          <div class="review-box"><strong>Plan Tiers (Pricing deferred until market-ready):</strong> <strong>Base</strong> (Onboarding, Restaurant View, 7-Section PDF, Yellow Digests) · <strong>Pro</strong> (+ 6 Fraud Sentinels, Approval ID, Live Payout Calculator, 15-Min Auto-Close, Live Monitor, Res UE, Dispute Ledger) · <strong>Ultimate</strong> (+ 3-Way POS Match, POC &amp; Super Views, Our UE). Optional one-time add-ons: Menu Engineering &amp; Competitor Menu Audit.</div>`;
+          <div class="review-box"><strong>Single Unified Format for V1:</strong> Every partner feature builds into one unified system right now — free/paid tier packaging and pricing will be decided strictly once the product is live.</div>`;
       } else if (activeSubTab === 'poc') {
         el.innerHTML = `
           <div class="section-head">
-            <h2>MarkX POC and Super reports</h2>
-            <span class="meta-mono">Internal Account Manager and Executive Leadership views</span>
+            <h2>POC and Super views</h2>
+            <span class="meta-mono">Automation-first Account Manager workspace and Executive Command Center</span>
           </div>
           <div class="two-col">
             <div class="col-block">
               <h3>MarkX POC view (Account Managers)</h3>
               <p>Scoped strictly to assigned Merchants → Brands → Outlets → Platforms</p>
               <ul>
-                <li><strong>Daily Execution:</strong> Live Outlets Monitor, Holiday / Time-Slot Closure manager, and Inline RCA &amp; Actioning notes next to sales drops.</li>
-                <li><strong>Hygiene &amp; Onboarding:</strong> Mandatory Toing item-price checklist, Organic Matrix audit, Items/Images on Hold queue, and Team-Only photo uploads.</li>
+                <li><strong>Automation-First Execution:</strong> POCs never do manual item-by-item checks; they run automated Toing price checks, menu hygiene audits (both Swiggy &amp; Zomato), and analyze flagged exceptions.</li>
+                <li><strong>Live Monitor &amp; Holiday Slots:</strong> Live Outlets Monitor with Time-Level and Day-Level random holiday/closure controls + Inline RCA &amp; Actioning notes next to sales drops.</li>
                 <li><strong>Audit &amp; Recovery:</strong> 3-Tier Data-Health Queue (High/Med/Low), Pre-Month Budget Draft + Live Payout Calculator, and Dispute Ticket Ledger.</li>
               </ul>
             </div>
@@ -1383,21 +1376,22 @@
       } else if (activeSubTab === 'monitoring') {
         el.innerHTML = `
           <div class="section-head">
-            <h2>Continuous monitoring systems and six sentinels</h2>
-            <span class="meta-mono">Active shield + live intraday items queued for Shubham discussion</span>
+            <h2>Monitoring, live orders and six sentinels</h2>
+            <span class="meta-mono">Active shield + live intraday tracking queued for Shubham discussion</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Sentinel / Monitor</th><th>What it watches</th><th>Watch</th><th>Red Alert / Action</th></tr></thead>
               <tbody>
-                <tr><td>1. CPC click price inflation</td><td>Effective CPC (CPC spend ÷ clicks) vs rolling baseline</td><td><span class="sev-amber">5% to 10%</span></td><td><span class="sev-red">10% or above</span></td></tr>
+                <tr><td>Live Order Capture + EOD Check</td><td>Captures orders live during custom multi-slot hours (deduplicated) + runs once-daily EOD re-check after close</td><td>Live feed</td><td><span class="sev-ok">Reconciles &amp; closes day</span></td></tr>
+                <tr><td>1. CPC click price inflation</td><td>Effective CPC (CPC spend ÷ clicks) vs rolling baseline (both platforms)</td><td><span class="sev-amber">5% to 10%</span></td><td><span class="sev-red">10% or above</span></td></tr>
                 <tr><td>2. Month-end zero-delivery dump</td><td>Days 28–31 deductions, 2x–3x fixed-fee spikes, zero impressions</td><td>None</td><td><span class="sev-red">0% tolerance</span></td></tr>
                 <tr><td>3. Ads SPO cap &amp; skimming</td><td>Spend over Approval ID (excl. Ads FOC), Month N+1 Wk1 skimming, &gt;2 stacked headers</td><td>None</td><td><span class="sev-red">0% tolerance</span></td></tr>
                 <tr><td>4. Bundle gap &amp; refund aging</td><td>Contracted vs served bundle delivery variance or dispute without credit note</td><td>None</td><td><span class="sev-red">&gt; ±5% or &gt; 7 days</span></td></tr>
                 <tr><td>5. RDPO drift</td><td>Week-over-week restaurant discount per order drift vs approved plan</td><td><span class="sev-amber">1% to 2%</span></td><td><span class="sev-red">3% or above</span></td></tr>
-                <tr><td>6. Toing, commission &amp; weekend</td><td>Toing price-as-discount trap, hidden commission &gt; +4%, weekend opt-in, post-revoke &gt;24h</td><td>None</td><td><span class="sev-red">0% / +4% comm</span></td></tr>
-                <tr><td>15-Min / 2-Order Auto-Close</td><td>Live unconsented discount or price tamper (per Outlet × Platform toggle)</td><td>T=0 alert</td><td><span class="sev-red">Auto-pause at 15m or 2nd order</span></td></tr>
-                <tr><td>Live Outlets &amp; Holiday Monitor</td><td>Online/offline status during declared 2-shift hours (suppresses logged closures)</td><td>Planned</td><td><span class="sev-red">Offline &gt; 2 hrs</span></td></tr>
+                <tr><td>6. Value-channel, comm &amp; weekend</td><td>Price-as-discount trap, hidden commission &gt; +4%, weekend opt-in, post-revoke &gt;24h</td><td>None</td><td><span class="sev-red">0% / +4% comm</span></td></tr>
+                <tr><td>15-Min / 2-Order Auto-Close</td><td>Circuit breaker pauses affected item (ITEM_LEVEL) or whole outlet (OUTLET_LEVEL) per platform</td><td>T=0 alert</td><td><span class="sev-red">Auto-pause at 15m or 2nd order</span></td></tr>
+                <tr><td>Live Outlets &amp; Holiday Monitor</td><td>Online/offline status across custom multi-slot hours (suppresses Time/Day random closures)</td><td>Planned</td><td><span class="sev-red">Offline &gt; 2 hrs</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -1415,21 +1409,21 @@
               <thead><tr><th>Term</th><th>Plain-English meaning</th><th>Status</th></tr></thead>
               <tbody>
                 <tr><td>Food GMV</td><td>Total menu value of food ordered before discounts and without packaging charges.</td><td><span class="sev-ok">V1 active</span></td></tr>
-                <tr><td>Customer Paid (CV)</td><td>What the customer pays after discounts (Zomato's % and GST calculation basis).</td><td><span class="sev-ok">V1 active</span></td></tr>
+                <tr><td>NSPD</td><td>Net Sales Post Discount: Food GMV minus restaurant-funded discounts.</td><td><span class="sev-ok">V1 active</span></td></tr>
+                <tr><td>Customer Paid (CV)</td><td>What the customer pays after discounts — used as the Commission basis on both platforms and the % basis on Zomato.</td><td><span class="sev-ok">V1 active</span></td></tr>
                 <tr><td>Ads SPO</td><td>Ad Spends Per Order: total money spent on all ads divided by delivered orders. Lower is better.</td><td><span class="sev-ok">V1 active</span></td></tr>
-                <tr><td>Ads FOC</td><td>Free-of-Cost ad credits given by Swiggy or Zomato. Kept separate so they never count as overspending.</td><td><span class="sev-ok">V1 active</span></td></tr>
+                <tr><td>Ads FOC</td><td>Free-of-Cost ad credits given by Swiggy or Zomato. Kept separate on both platforms so they never count as overspending.</td><td><span class="sev-ok">V1 active</span></td></tr>
                 <tr><td>CPC Click Price Inflation</td><td>When the price charged per ad click silently rises (5–10% yellow watch; 10%+ red alert).</td><td><span class="sev-ok">V1 active</span></td></tr>
                 <tr><td>RDPO / RDGMV</td><td>Restaurant Discount Per Order (or total ₹) paid out of the restaurant's pocket. Lower is better.</td><td><span class="sev-ok">V1 active</span></td></tr>
                 <tr><td>SDPO / ZDPO / Platform-Shared</td><td>Discount paid by Swiggy or Zomato. Paused in V1 because portals do not show their funded share yet.</td><td><span class="sev-muted">Planned V2</span></td></tr>
-                <tr><td>Realization %</td><td>Percentage of sales that actually reaches the restaurant's bank account after fees, discounts, and ads.</td><td><span class="sev-ok">V1 active</span></td></tr>
-                <tr><td>Toing</td><td>Swiggy's budget sister app sharing the same Swiggy outlet ID, audited item-by-item during onboarding.</td><td><span class="sev-ok">V1 active</span></td></tr>
-                <tr><td>Hyperpure</td><td>Zomato's kitchen supply bill deducted from payouts. Kept outside Burn % because it buys inventory.</td><td><span class="sev-ok">V1 active</span></td></tr>
-                <tr><td>OPD / AOV</td><td>Orders Per Day and Average Order Value (period sales ÷ period delivered orders).</td><td><span class="sev-ok">V1 active</span></td></tr>
-                <tr><td>I2M / M2C / M2O</td><td>Funnel: Impressions to Menu opens, Menu to Cart, and Menu to Order conversion.</td><td><span class="sev-ok">V1 active</span></td></tr>
+                <tr><td>Circuit Breaker Preference</td><td>Partner choice of whether automatic stop-loss pauses just the affected item (ITEM_LEVEL) or the whole outlet (OUTLET_LEVEL) per platform.</td><td><span class="sev-ok">V1 active</span></td></tr>
+                <tr><td>Dispute Ticket Ledger</td><td>Tracker giving every overcharge a Ticket ID following Over-Deducted ₹ → Disputed ₹ → Refund Credited ₹ → Pending Recovery ₹.</td><td><span class="sev-ok">V1 active</span></td></tr>
+                <tr><td>DPDP PII Stripping</td><td>Automatically removing customer names, phones, and personal IDs from order exports to comply with India's DPDP Act.</td><td><span class="sev-ok">V1 active</span></td></tr>
+                <tr><td>3-Tier Data-Health Queue</td><td>Automated alert inbox sorting missing or conflicting synced data into High, Medium, and Low priority before it reaches dashboards.</td><td><span class="sev-ok">V1 active</span></td></tr>
+                <tr><td>I2M / M2C / C2P / P2O</td><td>Full funnel: Impressions → Menu → Cart → Payment (C2P catches high packaging charges!) → Order (P2O).</td><td><span class="sev-ok">V1 active</span></td></tr>
                 <tr><td>KPT / FOR (MFR)</td><td>Kitchen Prep Time in minutes, and Food-Order-Ready accuracy.</td><td><span class="sev-ok">V1 active</span></td></tr>
                 <tr><td>SDLW / SDLLW</td><td>Same Day Last Week (e.g. Saturday vs last Saturday) and Same Day Last-to-Last Week (2 weeks ago).</td><td><span class="sev-ok">V1 active</span></td></tr>
                 <tr><td>Res UE / Our UE</td><td>Restaurant Unit Economics (true profit per order) and MarkXFoods Unit Economics (agency margin per POC/client).</td><td><span class="sev-ok">V1 active</span></td></tr>
-                <tr><td>3-Tier Data-Health Queue</td><td>Automated inbox flagging broken, missing, or duplicate daily/payout data as High, Medium, or Low priority.</td><td><span class="sev-ok">V1 active</span></td></tr>
               </tbody>
             </table>
           </div>`;
@@ -1437,21 +1431,24 @@
         el.innerHTML = `
           <div class="section-head">
             <h2>Calculations and raw data map</h2>
-            <span class="meta-mono">Weighted-totals-only math · Swiggy = GMV · Zomato = CV</span>
+            <span class="meta-mono">Founder-Only Formula Law · Commission on Customer Paid · Weighted-Totals-Only</span>
+          </div>
+          <div class="review-box" style="margin-top:0; margin-bottom:16px;">
+            <strong>Founder-Only Formula Rule:</strong> The system never invents or decides any calculation formula independently. Every final formula below is confirmed and dictated strictly by the Founder against raw Swiggy and Zomato data fields.
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Metric / Heading</th><th>Raw data source</th><th>Exact calculation</th><th>Where used</th></tr></thead>
+              <thead><tr><th>Metric / Heading</th><th>Raw data source</th><th>Calculation structure (Founder-governed)</th><th>Where used</th></tr></thead>
               <tbody>
-                <tr><td>Food GMV &amp; Orders</td><td>Actual Weekly/Monthly Payouts (truth) + Daily Reports (intraday)</td><td>Sum of item totals across delivered &amp; settled orders (packaging separated)</td><td>All 3 views, PDF Cover &amp; P&amp;L</td></tr>
+                <tr><td>Food GMV &amp; NSPD</td><td>Actual Weekly/Monthly Payouts (truth) + Live Orders (intraday)</td><td>Food GMV = Sum of item totals (packaging separated); NSPD = Food GMV − Restaurant Discounts</td><td>All 3 views, PDF Cover &amp; P&amp;L</td></tr>
+                <tr><td>Commission &amp; PG Fees</td><td>Actual Payout Order Ledger (Swiggy &amp; Zomato)</td><td>Calculates strictly on <strong>Customer Paid</strong> (not Gross GMV) + 18% GST</td><td>Payouts view, Calculator, Res UE</td></tr>
                 <tr><td>AOV</td><td>Daily Business Reports + Payout Order Ledger</td><td>Total Period Sales ÷ Total Period Delivered Orders (never averaged daily)</td><td>All 3 views &amp; PDF</td></tr>
                 <tr><td>Ads SPO (Total + 6 Buckets)</td><td>Payout Ad Deduction lines + Daily Ads Reports (excl. Ads FOC)</td><td>Bucket Ad Spend (+18% GST for payout match) ÷ Delivered Orders</td><td>Ads view, Sentinel #3, Res UE</td></tr>
                 <tr><td>Effective CPC Click Price</td><td>Daily Ads Reports (Swiggy &amp; Zomato)</td><td>CPC Ad Spend ÷ Total Ad Clicks (compared vs rolling baseline)</td><td>Sentinel #1 (5–10% Yel / 10%+ Red)</td></tr>
-                <tr><td>RDPO &amp; RDGMV %</td><td>Actual Payout Order Ledger (Restaurant Discount Share)</td><td>RDPO = Restaurant Discount ÷ Orders; RDGMV% = Restaurant Discount ÷ Basis</td><td>Discounts view, Sentinel #5, Res UE</td></tr>
+                <tr><td>RDPO &amp; RDGMV %</td><td>Actual Payout Order Ledger (Restaurant Discount Share)</td><td>RDPO = Restaurant Discount ÷ Orders; RDGMV% = Restaurant Discount ÷ Platform Basis</td><td>Discounts view, Sentinel #5, Res UE</td></tr>
                 <tr><td>Realization % (Clean)</td><td>Actual Weekly/Monthly Bank Payout Statements</td><td>(Final Bank Payout + Hyperpure COGS) ÷ Basis × 100</td><td>KPI strip, Payouts view, P&amp;L</td></tr>
-                <tr><td>Burn % (3-Benchmark)</td><td>Actual Payouts (excl. Hyperpure &amp; Packaging Material)</td><td>(Restaurant Discount + Paid Ads + Penalties) ÷ Basis (MTD / 3-Payout / 3-Month)</td><td>Restaurant view, POC view, PDF</td></tr>
-                <tr><td>Funnel (I2M, M2C, M2O)</td><td>Daily Business Reports (Swiggy &amp; Zomato)</td><td>Sum(Menu)÷Sum(Impressions), Sum(Carts)÷Sum(Menu), Sum(Orders)÷Sum(Menu)</td><td>Funnel &amp; RCA views</td></tr>
-                <tr><td>Restaurant UE (Res UE)</td><td>Actual Payouts + Manual Dish Food Cost (COGS)</td><td>Food GMV − RDPO − Commission/PG/GST − Ads SPO − Packaging − Food Cost − Penalties</td><td>Restaurant view, Menu Engineering</td></tr>
+                <tr><td>Funnel (I2M, M2C, C2P, P2O)</td><td>Daily Business Reports (Swiggy &amp; Zomato)</td><td>Menu÷Impressions, Carts÷Menu, <strong>Payments÷Carts (C2P — catches packaging drops)</strong>, Orders÷Payments (P2O)</td><td>Restaurant view &amp; RCA</td></tr>
+                <tr><td>Restaurant UE (Res UE)</td><td>Actual Payouts + Manual Dish Food Cost (COGS)</td><td>Food GMV − RDPO − Customer-Paid Commission/PG/GST − Ads SPO − Packaging − Food Cost − Penalties</td><td>Restaurant view, Menu Engineering</td></tr>
                 <tr><td>MarkXFoods UE (Our UE)</td><td>Client Fee Register + POC Portfolio Allocation</td><td>Client Fee Revenue − POC Bandwidth Cost − Infra &amp; Messaging Cost</td><td>Super view (Leadership)</td></tr>
               </tbody>
             </table>
@@ -1460,7 +1457,7 @@
         el.innerHTML = `
           <div class="section-head">
             <h2>What we are building: Done vs Pending vs Planned V2</h2>
-            <span class="meta-mono">Plain-English progress summary</span>
+            <span class="meta-mono">Single unified V1 format · Tiers &amp; pricing decided once live</span>
           </div>
           <div class="three-col">
             <div class="col-block">
@@ -1478,11 +1475,11 @@
               <h3>Pending (Building for V1)</h3>
               <p>Next wave after Shubham &amp; header-by-header sign-off</p>
               <ul>
-                <li>Weekly payout ad &amp; discount persistence for mid-month pacing</li>
-                <li>Dedicated Swiggy Ads daily click &amp; impression puller</li>
-                <li>Pre-month Approval ID lock + Live Monthly Payout What-If Calculator</li>
-                <li>Six tightened Fraud Sentinels, 15-min/2-order shield, Live Projection Cards &amp; Live Item/Outlet Tracker</li>
-                <li>Three role views (Restaurant, POC, Super), Dual UE, Data-Health queue, and 7-Section PDF</li>
+                <li>Continuous live order capture (deduplicated) + once-daily EOD reconciliation check</li>
+                <li>Weekly payout ad &amp; discount persistence + Swiggy Ads daily click/impression puller</li>
+                <li>Lead-first OTP signup, automated Toing price check &amp; symmetric Items/Images on Hold (both platforms)</li>
+                <li>Pre-month Approval ID + Founder-governed Live Payout Calculator + C2P/P2O funnel</li>
+                <li>Six tightened Fraud Sentinels, 15-min/2-order shield, Live Projection Cards, Dual UE, 3 Views &amp; 7-Section PDF</li>
               </ul>
             </div>
             <div class="col-block">
@@ -1490,8 +1487,8 @@
               <p>Parked cleanly until V1 is live</p>
               <ul>
                 <li>Platform-funded discount sharing (SDPO, ZDPO, 100% Swiggy/Zomato shared discounts)</li>
-                <li>Automated Competitor Intelligence benchmarking</li>
-                <li>Meeting Minutes (MoM) recording and follow-up tracker</li>
+                <li>Product tier packaging (Free/Paid/Pro) &amp; pricing once live</li>
+                <li>Automated Competitor Intelligence &amp; Meeting Minutes (MoM) tracker</li>
                 <li>Additional aggregators (Ownly, Magicpin, DotPe, Flipkart)</li>
                 <li>Partner self-serve auto-close toggle controls</li>
               </ul>
