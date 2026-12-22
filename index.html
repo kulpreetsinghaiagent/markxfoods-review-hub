@@ -358,6 +358,153 @@
     textarea { resize: vertical; min-height: 104px; }
     .form-actions { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
     .copy-msg { font-size: 12.5px; color: var(--ok); }
+
+    /* Mobile-First Fixes */
+    html, body { overflow-x: hidden; max-width: 100%; }
+    .panel, .mm-stack, .exp-layout, .slide-panel { min-width: 0; max-width: 100%; }
+
+    .mobile-topic-bar {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 10px 12px;
+      gap: 8px;
+      flex-direction: column;
+    }
+    .mobile-topic-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .mobile-topic-row select {
+      flex: 1;
+      min-width: 0;
+      min-height: 42px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .mobile-topic-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mobile-topic-nav button {
+      min-height: 38px;
+    }
+
+    .mobile-mm { display: none; flex-direction: column; gap: 10px; }
+    .mobile-mm-hub {
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-weight: 500;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .mobile-mm-hub span { font-size: 12px; opacity: 0.78; font-weight: 400; }
+    .mobile-mm-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .mobile-mm-card.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .mobile-mm-card .mm-c-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .mobile-mm-card.active .mm-c-title { color: var(--accent); }
+    .mobile-mm-leaves {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .mobile-mm-leaves li {
+      padding-left: 10px;
+      border-left: 2px solid var(--hairline-strong);
+    }
+    .mobile-mm-card.active .mobile-mm-leaves li {
+      border-left-color: var(--accent);
+      color: var(--ink);
+    }
+
+    @media (max-width: 860px) {
+      .exp-sidebar { display: none; }
+      .mobile-topic-bar { display: flex; }
+      .svg-wrap { display: none; }
+      .mobile-mm { display: flex; }
+    }
+
+    @media (max-width: 680px) {
+      .shell { padding: 12px 12px 36px; }
+      .topbar { gap: 12px; margin-bottom: 16px; padding-bottom: 12px; }
+      .mode-nav {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+      }
+      .mode-btn {
+        padding: 9px 6px;
+        font-size: 12.5px;
+        text-align: center;
+        min-height: 40px;
+      }
+      .ctrl-btn { min-height: 40px; padding: 8px 14px; }
+      .slide-title { font-size: 19px; margin: 16px 0 12px; }
+      .slide-points li { font-size: 14px; padding: 11px 0; }
+      input[type="text"], input[type="number"], select, textarea { font-size: 16px; min-height: 42px; }
+
+      /* Stacked Responsive Cards for All Tables on Phone */
+      .table-wrap { overflow-x: visible; }
+      table, thead, tbody, th, td, tr { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr {
+        background: var(--bg);
+        border: 1px solid var(--hairline);
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+      tbody td {
+        padding: 6px 0;
+        border-bottom: 1px solid var(--hairline);
+        text-align: left !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+      }
+      tbody td:last-child { border-bottom: 0; padding-bottom: 0; }
+      tbody td:first-child { padding-top: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+      tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--ink-muted);
+        margin-bottom: 2px;
+      }
+      tbody td:first-child::before { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -368,15 +515,49 @@
         <span class="brand-context">Partner review pack for Raj, Harsh and Shubham</span>
       </div>
       <nav class="mode-nav" aria-label="View mode">
-        <button id="btn-explorer" class="mode-btn active" onclick="setMode('explorer')">Module views (14)</button>
+        <button id="btn-explorer" class="mode-btn active" onclick="setMode('explorer')">Modules (14)</button>
         <button id="btn-mindmap" class="mode-btn" onclick="setMode('mindmap')">Mind map</button>
-        <button id="btn-slides" class="mode-btn" onclick="setMode('slides')">Slideshow (18)</button>
+        <button id="btn-slides" class="mode-btn" onclick="setMode('slides')">Slides (18)</button>
       </nav>
     </header>
 
     <!-- MODE 1: DEDICATED MODULE VIEWS (DEFAULT) -->
     <main id="mode-explorer">
       <div class="exp-layout">
+        <!-- Mobile Section Picker (Phones & Narrow Screens) -->
+        <div class="mobile-topic-bar">
+          <div class="mobile-topic-row">
+            <select id="mobile-sub-select" aria-label="Select module section" onchange="setSubTab(this.value)">
+              <optgroup label="Expert findings">
+                <option value="raj">Raj findings</option>
+                <option value="harsh">Harsh findings</option>
+              </optgroup>
+              <optgroup label="Core modules">
+                <option value="onboarding" selected>Onboarding only</option>
+                <option value="ads">Ads only</option>
+                <option value="discounts">Discounts only</option>
+                <option value="payouts">Payouts tracking</option>
+                <option value="automations">Reports and automations</option>
+              </optgroup>
+              <optgroup label="Views and shield">
+                <option value="restaurant">Restaurant side features</option>
+                <option value="poc">MarkX POC and Super</option>
+                <option value="monitoring">Continuous monitoring</option>
+              </optgroup>
+              <optgroup label="Reference">
+                <option value="glossary">Glossary</option>
+                <option value="calcs">Calculations and raw data</option>
+                <option value="status">Done vs pending</option>
+                <option value="feedback">Reviewer notes</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="mobile-topic-nav">
+            <button class="ctrl-btn" onclick="stepSubTab(-1)">Previous section</button>
+            <button class="ctrl-btn" onclick="stepSubTab(1)">Next section</button>
+          </div>
+        </div>
+
         <aside class="exp-sidebar" role="tablist" aria-label="Dedicated module views">
           <div class="exp-group-label">Expert findings</div>
           <button id="sub-raj" class="sub-btn" onclick="setSubTab('raj')">Raj findings</button>
@@ -411,8 +592,10 @@
         <div class="panel">
           <div class="section-head">
             <h2>Expanded system mind map</h2>
-            <span class="meta-mono">Full 3-level architecture · Select any pillar to inspect rules</span>
+            <span class="meta-mono">Full 3-level architecture · Tap any pillar to inspect rules</span>
           </div>
+          <!-- Touch-Friendly Vertical Mind Map (Phones) -->
+          <div id="mobile-mindmap" class="mobile-mm"></div>
           <div class="svg-wrap">
             <svg class="mindmap" viewBox="0 0 1080 560" role="img" aria-label="MarkXFoods expanded 3-level mind map">
               <!-- Level 1 -> Level 2 Curves -->
@@ -778,7 +961,52 @@
       });
     }
 
-    function selectPillar(id) {
+    const SUB_TABS = ['raj', 'harsh', 'onboarding', 'ads', 'discounts', 'payouts', 'automations', 'restaurant', 'poc', 'monitoring', 'glossary', 'calcs', 'status', 'feedback'];
+    const MOBILE_LEAVES = {
+      onboarding: [
+        'Parallel Dual-IDs (Toing = Swiggy ID) + 2-shift working hours',
+        'Mandatory POC item-by-item Toing price verification',
+        'Stage 1/2 OTP MoU + 3-6 mo Day-0 audit + Organic Matrix gate'
+      ],
+      dashboards: [
+        'Restaurant View: 5 daily anchors + Swiggy/Zomato/Both + Res UE',
+        'POC View: Live Monitor + Holiday slots + Inline RCA + Data-Health',
+        'Super View: POC Rankings + Our UE + 7-Section Monthly Brand PDF'
+      ],
+      tracking: [
+        'Whole-sole Ads SPO (6 buckets) + Ads FOC excluded from paid caps',
+        'RDPO active in V1 (SDPO/ZDPO platform share parked for V2)',
+        'Live Monthly Payout What-If Calculator + Schema Sentinel + 18% GST'
+      ],
+      alerts: [
+        'CPC Click Price Inflation (5-10% watch / 10%+ red) + 0% month-end dump',
+        'Pre-Month Approval ID + 15-min/2-order Auto-Close + Dispute Ledger',
+        'Shubham deep-dive: Live frontend tracking, projection cards, item monitor'
+      ],
+      progress: [
+        'Done: Scrapers, Toing/Hyperpure split, Schema Sentinel, core views',
+        'Pending V1: Weekly ad persistence, Swiggy Ads puller, 6 Sentinels, PDF',
+        'Planned V2: Platform discount share, Competitor Intel, MoM, extra apps'
+      ]
+    };
+
+    function renderMobileMindMap() {
+      const mm = document.getElementById('mobile-mindmap');
+      if (!mm) return;
+      mm.innerHTML = `
+        <div class="mobile-mm-hub">MarkXFoods <span>Swiggy &amp; Zomato parity</span></div>
+        ${Object.keys(PILLARS).map(k => `
+          <button type="button" class="mobile-mm-card ${k === activePillar ? 'active' : ''}" onclick="selectPillar('${k}', true)">
+            <div class="mm-c-title">${PILLARS[k].title}</div>
+            <ul class="mobile-mm-leaves">
+              ${MOBILE_LEAVES[k].map(l => `<li>${l}</li>`).join('')}
+            </ul>
+          </button>
+        `).join('')}
+      `;
+    }
+
+    function selectPillar(id, scrollToDetail) {
       activePillar = id;
       Object.keys(PILLARS).forEach(k => {
         document.getElementById('node-' + k).classList.toggle('active', k === id);
@@ -786,8 +1014,10 @@
         document.querySelectorAll('.sub-' + k).forEach(el => el.classList.toggle('active', k === id));
         document.querySelectorAll('.leaf-' + k).forEach(el => el.classList.toggle('active', k === id));
       });
+      renderMobileMindMap();
       const p = PILLARS[id];
-      document.getElementById('mindmap-detail').innerHTML = `
+      const detailEl = document.getElementById('mindmap-detail');
+      detailEl.innerHTML = `
         <div class="section-head">
           <h2>${p.title}</h2>
           <span class="meta-mono">${p.meta}</span>
@@ -797,6 +1027,9 @@
         </ul>
         <div class="review-box"><strong>Open question:</strong> ${p.prompt}</div>
       `;
+      if (scrollToDetail) {
+        detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function renderSlide() {
@@ -826,10 +1059,19 @@
 
     function setSubTab(tab) {
       activeSubTab = tab;
-      ['raj', 'harsh', 'onboarding', 'ads', 'discounts', 'payouts', 'automations', 'restaurant', 'poc', 'monitoring', 'glossary', 'calcs', 'status', 'feedback'].forEach(t => {
-        document.getElementById('sub-' + t).classList.toggle('active', t === tab);
+      SUB_TABS.forEach(t => {
+        const b = document.getElementById('sub-' + t);
+        if (b) b.classList.toggle('active', t === tab);
       });
+      const sel = document.getElementById('mobile-sub-select');
+      if (sel) sel.value = tab;
       renderExplorer();
+    }
+
+    function stepSubTab(dir) {
+      const idx = SUB_TABS.indexOf(activeSubTab);
+      const next = (idx + dir + SUB_TABS.length) % SUB_TABS.length;
+      setSubTab(SUB_TABS[next]);
     }
 
     function updateCalc() {
@@ -1236,6 +1478,18 @@
             <span id="fb-status" class="copy-msg" role="status"></span>
           </div>`;
       }
+      applyMobileTableLabels(el);
+    }
+
+    function applyMobileTableLabels(root) {
+      root.querySelectorAll('table').forEach(tbl => {
+        const headers = Array.from(tbl.querySelectorAll('thead th')).map(th => th.textContent.trim());
+        tbl.querySelectorAll('tbody tr').forEach(tr => {
+          Array.from(tr.children).forEach((td, idx) => {
+            if (headers[idx]) td.setAttribute('data-label', headers[idx]);
+          });
+        });
+      });
     }
 
     function copyFeedback() {
