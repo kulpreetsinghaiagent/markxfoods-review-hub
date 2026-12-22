@@ -529,20 +529,20 @@
           <div class="mobile-topic-row">
             <select id="mobile-sub-select" aria-label="Select module section" onchange="setSubTab(this.value)">
               <optgroup label="Expert findings">
-                <option value="raj">Raj findings</option>
-                <option value="harsh">Harsh findings</option>
+                <option value="raj">Raj findings (Swiggy)</option>
+                <option value="harsh">Harsh findings (Zomato)</option>
               </optgroup>
               <optgroup label="Core modules">
-                <option value="onboarding" selected>Onboarding only</option>
-                <option value="ads">Ads only</option>
-                <option value="discounts">Discounts only</option>
-                <option value="payouts">Payouts tracking</option>
+                <option value="onboarding" selected>Onboarding and setup</option>
+                <option value="ads">Ads and spends</option>
+                <option value="discounts">Discounts and offers</option>
+                <option value="payouts">Payouts and settlement</option>
                 <option value="automations">Reports and automations</option>
               </optgroup>
               <optgroup label="Views and shield">
-                <option value="restaurant">Restaurant side features</option>
-                <option value="poc">MarkX POC and Super</option>
-                <option value="monitoring">Continuous monitoring</option>
+                <option value="restaurant">Restaurant view</option>
+                <option value="poc">POC and Super views</option>
+                <option value="monitoring">Monitoring and sentinels</option>
               </optgroup>
               <optgroup label="Reference">
                 <option value="glossary">Glossary</option>
@@ -560,20 +560,20 @@
 
         <aside class="exp-sidebar" role="tablist" aria-label="Dedicated module views">
           <div class="exp-group-label">Expert findings</div>
-          <button id="sub-raj" class="sub-btn" onclick="setSubTab('raj')">Raj findings</button>
-          <button id="sub-harsh" class="sub-btn" onclick="setSubTab('harsh')">Harsh findings</button>
+          <button id="sub-raj" class="sub-btn" onclick="setSubTab('raj')">Raj findings (Swiggy)</button>
+          <button id="sub-harsh" class="sub-btn" onclick="setSubTab('harsh')">Harsh findings (Zomato)</button>
 
           <div class="exp-group-label">Core modules</div>
-          <button id="sub-onboarding" class="sub-btn active" onclick="setSubTab('onboarding')">Onboarding only</button>
-          <button id="sub-ads" class="sub-btn" onclick="setSubTab('ads')">Ads only</button>
-          <button id="sub-discounts" class="sub-btn" onclick="setSubTab('discounts')">Discounts only</button>
-          <button id="sub-payouts" class="sub-btn" onclick="setSubTab('payouts')">Payouts tracking</button>
+          <button id="sub-onboarding" class="sub-btn active" onclick="setSubTab('onboarding')">Onboarding and setup</button>
+          <button id="sub-ads" class="sub-btn" onclick="setSubTab('ads')">Ads and spends</button>
+          <button id="sub-discounts" class="sub-btn" onclick="setSubTab('discounts')">Discounts and offers</button>
+          <button id="sub-payouts" class="sub-btn" onclick="setSubTab('payouts')">Payouts and settlement</button>
           <button id="sub-automations" class="sub-btn" onclick="setSubTab('automations')">Reports and automations</button>
 
           <div class="exp-group-label">Views and shield</div>
-          <button id="sub-restaurant" class="sub-btn" onclick="setSubTab('restaurant')">Restaurant side features</button>
-          <button id="sub-poc" class="sub-btn" onclick="setSubTab('poc')">MarkX POC and Super</button>
-          <button id="sub-monitoring" class="sub-btn" onclick="setSubTab('monitoring')">Continuous monitoring</button>
+          <button id="sub-restaurant" class="sub-btn" onclick="setSubTab('restaurant')">Restaurant view</button>
+          <button id="sub-poc" class="sub-btn" onclick="setSubTab('poc')">POC and Super views</button>
+          <button id="sub-monitoring" class="sub-btn" onclick="setSubTab('monitoring')">Monitoring and sentinels</button>
 
           <div class="exp-group-label">Reference</div>
           <button id="sub-glossary" class="sub-btn" onclick="setSubTab('glossary')">Glossary</button>
@@ -823,16 +823,16 @@
         ]
       },
       {
-        section: 'Ads only (1 of 2)',
+        section: 'Ads and spends (1 of 2)',
         title: 'Whole-sole Ads SPO across six billing buckets',
         points: [
           ['Inverting Ads RPO', 'Aggregators maximise CPC revenue per order (Ads RPO). MarkXFoods minimises whole-sole Ads SPO (Total Ad Spend divided by Delivered Orders).'],
           ['Six exact sub-buckets', 'Total Ads SPO breaks cleanly into CPC, CBA, Unlimited (manual and automated recovery), Hyperboost (regular and elite), Top Picks, and Topical or Other.'],
-          ['Symmetric mapping', 'All Zomato ad products (Manual CPC, BAU, BOS, SGM/GM2, Brand Tile, Extra Inventory Ads) map into the exact same six buckets.']
+          ['Symmetric mapping', 'All Zomato ad products (BAU Ads, Manual CPC, BOS, SGM/GM1/GM2, Brand Tile, Extra Inventory Ads) map into the exact same six buckets.']
         ]
       },
       {
-        section: 'Ads only (2 of 2)',
+        section: 'Ads and spends (2 of 2)',
         title: 'Ads FOC credits and CPC click price inflation',
         points: [
           ['Ads FOC kept separate', 'Free-of-cost ad credits (Ads FOC) are tracked separately from paid ad budgets so free credits never cause false overspend alerts.'],
@@ -841,7 +841,7 @@
         ]
       },
       {
-        section: 'Discounts only',
+        section: 'Discounts and offers',
         title: 'Discount tracking: V1 RDPO active vs V2 platform share',
         points: [
           ['V1 active focus (RDPO)', 'Tracks restaurant-funded discount per order (RDPO) and RDGMV% from actual payout files. Drift of 1 to 2% is yellow; 3% or higher is red.'],
@@ -1139,65 +1139,116 @@
       } else if (activeSubTab === 'onboarding') {
         el.innerHTML = `
           <div class="section-head">
-            <h2>Onboarding only</h2>
-            <span class="meta-mono">3-tier zero-friction flow + mandatory Toing price audit</span>
+            <h2>Onboarding and setup</h2>
+            <span class="meta-mono">3-tier zero-friction flow across Swiggy, Zomato and POS</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Stage</th><th>What happens</th><th>Owner</th></tr></thead>
               <tbody>
-                <tr><td>Tier 1: First-Go Intake</td><td>Legal name, PAN (GSTIN optional), Brand &amp; Outlet address, <strong>mandatory 2-shift working hours</strong>, Stage 1 Trial MoU (Email OTP e-sign), secure logins, and Circuit Breaker preference.</td><td>Partner + Founder</td></tr>
-                <tr><td>First Login &amp; Dual-IDs</td><td>Maps internal Merchant, Brand, and Outlet IDs to external Swiggy &amp; Zomato RIDs (Toing always shares the Swiggy RID) and adds MarkX Master Manager access.</td><td>Automated + Team</td></tr>
-                <tr><td>Mandatory Toing Price Check</td><td><strong>If outlet is live on Toing:</strong> POC must verify <strong>every single item price on Toing</strong> vs agreed price to prevent base-price-as-discount overcharging.</td><td>Mapped POC</td></tr>
-                <tr><td>Tier 2: Day-0 Audit &amp; Hygiene</td><td>Tag all sibling outlets (MANAGED YES/NO), run 3 to 6 month 4-feed payout &amp; order audit (Continue / Revoke legacy ads &amp; discounts), clear Organic Matrix before any ad spend.</td><td>Mapped POC</td></tr>
-                <tr><td>Strategy Meeting &amp; 7-Gate Check</td><td>Log partner mindset (Payout-Centric 50–55% vs Growth-Centric), 3/6-month plan, active Flash Sales check, and Team-Only menu photos.</td><td>Mapped POC</td></tr>
+                <tr><td>Tier 1: First-Go Intake</td><td>Legal name, PAN (GSTIN optional), Brand &amp; Outlet address, <strong>mandatory 2-shift working hours</strong>, Stage 1 Trial MoU (Email OTP e-sign), secure Swiggy/Zomato logins, and Circuit Breaker preference.</td><td>Partner + Founder</td></tr>
+                <tr><td>First Login &amp; Dual-IDs</td><td>Maps internal Merchant, Brand, and Outlet IDs to external Swiggy &amp; Zomato RIDs (Toing always shares the Swiggy RID) and adds MarkX Master Manager access on both platforms.</td><td>Automated + Team</td></tr>
+                <tr><td>Tier 2: Day-0 Audit &amp; Sibling Tagging</td><td>Tag all sibling outlets (MANAGED YES/NO) and run a 3 to 6 month 4-feed payout &amp; order audit on both Swiggy and Zomato to mark every legacy ad &amp; discount as Continue or Revoke.</td><td>Mapped POC</td></tr>
+                <tr><td>Strategy Meeting &amp; 7-Gate Check</td><td>Log partner mindset (Payout-Centric 50–55% vs Growth-Centric), 3/6-month plan, active Flash Sales check, and Team-Only original menu photos.</td><td>Mapped POC</td></tr>
                 <tr><td>Stage 2 Commercial MoU</td><td>Signed via OTP when upgrading to paid tier; unlocks live 15-min/2-order Auto-Close Shield. All deletions require Founder approval.</td><td>Partner + Founder</td></tr>
               </tbody>
             </table>
+          </div>
+          <div class="two-col" style="margin-top:16px;">
+            <div class="col-block">
+              <h3>Swiggy Day-1 POC Checklist</h3>
+              <ul>
+                <li><strong>Mandatory Toing Item Price Check:</strong> If live on Toing, verify every single item price on Toing against agreed pricing.</li>
+                <li>Auto-detect Toing status (Live / Paused / Not Live) from payout files.</li>
+                <li>Log Swiggy POC contact and audit Cuisines, Cost for Two, Packaging, and Menu/Photo/Addon/Combo scores.</li>
+              </ul>
+            </div>
+            <div class="col-block">
+              <h3>Zomato Day-1 POC Checklist</h3>
+              <ul>
+                <li><strong>Items &amp; Images on Hold Audit:</strong> Pull rejected/on-hold dishes and photos with exact rejection reasons immediately.</li>
+                <li>Auto-detect Hyperpure status (Yes / No) and verify POS integration (Petpooja, Rista, or UrbanPiper).</li>
+                <li>Log Zomato POC contact, verify Original Photoshoot (no stock photos), and track First 15–20 Ratings milestone for New outlets.</li>
+              </ul>
+            </div>
           </div>`;
       } else if (activeSubTab === 'ads') {
         el.innerHTML = `
           <div class="section-head">
-            <h2>Ads only</h2>
-            <span class="meta-mono">Whole-sole Ads SPO (6 buckets), Ads FOC, CPC Click Price &amp; GST basis</span>
+            <h2>Ads and spends</h2>
+            <span class="meta-mono">Equal Swiggy (GMV basis) &amp; Zomato (CV basis) tracking + 18% GST</span>
+          </div>
+          <div class="two-col" style="margin-bottom:16px;">
+            <div class="col-block">
+              <h3>Swiggy Ads (Basis: Food GMV + 18% GST)</h3>
+              <ul>
+                <li><strong>CPC &amp; Search:</strong> CPC Ads / Cost Per Click, Search Ads (CBA).</li>
+                <li><strong>High-Risk Bundles:</strong> Unlimited Clicks, Automated UL Recovery, Ads Offer, Hyperboost, Hyperboost Elite, Top Picks, Topical, Try Outs, Brandverse.</li>
+                <li><strong>Controls:</strong> Ads FOC credits tracked separately; CPC Click Price Inflation (5–10% Yellow / 10%+ Red); 0% tolerance on month-end zero-delivery dumps.</li>
+              </ul>
+            </div>
+            <div class="col-block">
+              <h3>Zomato Ads (Basis: Customer Paid / CV + 18% GST)</h3>
+              <ul>
+                <li><strong>CPC &amp; Search:</strong> BAU Ads (Daily CPC with segment &amp; slot tags), Manual CPC, BOS (Dish/Category Search Boost).</li>
+                <li><strong>GrowMax &amp; Packs:</strong> Singular GrowMax (SGM), GM1, <strong>GM2</strong> (Baseline = DRR × 31, X% on baseline + Y% on incremental sales + Chain Level rollup), Brand Tile, Extra Inventory Ads.</li>
+                <li><strong>Controls:</strong> Ads FOC excluded from paid caps; Mid-Month Split Pacing (e.g. 1st–9th vs 10th–30th with pacer); identical 0% tolerance on over-billing or zero-delivery deductions.</li>
+              </ul>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Ads SPO Sub-Bucket</th><th>Swiggy Headers</th><th>Zomato Headers</th><th>Sentinel Rule</th></tr></thead>
+              <thead><tr><th>Unified Ads SPO Bucket</th><th>Swiggy Ad Products</th><th>Zomato Ad Products</th><th>Active Sentinel Rule</th></tr></thead>
               <tbody>
-                <tr><td>cpc_ads_spo</td><td>CPC Ads, Cost Per Click</td><td>Manual CPC, BAU Ads</td><td><span class="sev-amber">Click Price 5–10% Yel</span> <span class="sev-red">10%+ Red</span></td></tr>
-                <tr><td>cba_ads_spo</td><td>Search Ads (CBA)</td><td>BOS (Search Boost)</td><td><span class="sev-red">0% over Approval ID</span></td></tr>
-                <tr><td>unlimited_ads_spo</td><td>Unlimited Clicks, Automated UL Recovery, Ads Offer</td><td>Singular GrowMax, GM1, GM2 (Baseline + Incremental)</td><td><span class="sev-red">0% zero-delivery dump</span></td></tr>
+                <tr><td>cpc_ads_spo</td><td>CPC Ads, Cost Per Click</td><td>BAU Ads (Daily CPC), Manual CPC</td><td><span class="sev-amber">Click Price 5–10% Yel</span> <span class="sev-red">10%+ Red</span></td></tr>
+                <tr><td>cba_ads_spo</td><td>Search Ads (CBA)</td><td>BOS (Dish / Category Search Boost)</td><td><span class="sev-red">0% over Approval ID</span></td></tr>
+                <tr><td>unlimited_ads_spo</td><td>Unlimited Clicks, Automated UL Recovery, Ads Offer</td><td>Singular GrowMax (SGM), GM1, GM2</td><td><span class="sev-red">0% zero-delivery dump</span></td></tr>
                 <tr><td>hyperboost_ads_spo</td><td>Hyperboost, Hyperboost Elite</td><td>Zomato Booster / Growth Packs</td><td><span class="sev-red">&gt; ±5% delivery gap</span></td></tr>
                 <tr><td>top_picks_ads_spo</td><td>Top Picks, Top Picks - Ads</td><td>Brand Tile, Featured, Spotlight</td><td><span class="sev-red">2x–3x spike = Red</span></td></tr>
-                <tr><td>topical_tryouts_other_spo</td><td>Topical, Try Outs, Brandverse, Co-Branded</td><td>Extra Inventory Ads, Misc Growth</td><td><span class="sev-red">Unlisted = 0 rs cap</span></td></tr>
+                <tr><td>topical_tryouts_other_spo</td><td>Topical, Try Outs, Brandverse, Co-Branded</td><td>Extra Inventory Ads, Investments in Growth</td><td><span class="sev-red">Unlisted = 0 rs cap</span></td></tr>
               </tbody>
             </table>
           </div>
           <div class="review-box">
-            <strong>GST &amp; Consent Rules:</strong> Ads FOC (free-of-cost credits) are excluded from paid caps. Pre-month budgets lock on the 22nd–25th with <strong>+18% GST</strong> using <strong>Food GMV</strong> for Swiggy and <strong>CV (GMV − Discount)</strong> for Zomato. Month N+1 Week 1 unspent budget skimming and &gt;2 stacked ad headers in one week trigger instant Red alerts.
+            <strong>Pre-Month Consent Lock (22nd–25th):</strong> Both Swiggy and Zomato ad budgets lock before the 1st with <strong>+18% GST</strong> and an immutable Approval ID. Month N+1 Week 1 unspent budget skimming and &gt;2 stacked ad headers in one weekly settlement trigger instant Red alerts on both platforms.
           </div>`;
       } else if (activeSubTab === 'discounts') {
         el.innerHTML = `
           <div class="section-head">
-            <h2>Discounts only</h2>
-            <span class="meta-mono">V1 active RDPO rules vs V2 planned platform-share tracking</span>
+            <h2>Discounts and offers</h2>
+            <span class="meta-mono">Swiggy &amp; Zomato V1 active RDPO rules · Platform share planned for V2</span>
+          </div>
+          <div class="two-col" style="margin-bottom:16px;">
+            <div class="col-block">
+              <h3>Swiggy Discounts (Basis: Food GMV)</h3>
+              <ul>
+                <li><strong>Tracked in V1:</strong> Restaurant Promo, Freebies, Flat Off, Swiggy One Exclusive Offer (EO), and Restaurant Discount Share [3a+3b].</li>
+                <li><strong>Leakage Checks:</strong> RDPO drift (±1–2% Yellow / 3%+ Red), Toing base-price-as-discount trap (0% Red), Weekend auto-opt-in &amp; post-revoke &gt;24h.</li>
+              </ul>
+            </div>
+            <div class="col-block">
+              <h3>Zomato Discounts (Basis: Customer Paid / CV)</h3>
+              <ul>
+                <li><strong>Tracked in V1:</strong> Restaurant Promo, BOGO, Freebies, Zomato Gold, Brand Pack &amp; Others, Smart Promos (capped % burn), Smart Codes across segments (All, New, Repeat, Lapsed), and MOV ladders.</li>
+                <li><strong>Leakage Checks:</strong> Identical RDPO drift (±1–2% Yellow / 3%+ Red), value-channel price-as-discount check, Weekend auto-opt-in &amp; post-revoke &gt;24h.</li>
+              </ul>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Discount Area</th><th>How MarkXFoods handles it</th><th>Threshold / Status</th></tr></thead>
+              <thead><tr><th>Discount Area (Both Platforms)</th><th>How MarkXFoods handles it</th><th>Threshold / Status</th></tr></thead>
               <tbody>
-                <tr><td>RDPO &amp; RDGMV % (Restaurant Funded)</td><td>Tracked 100% from actual payout order ledgers (Swiggy promo + Swiggy One EO; Zomato promo + BOGO/Gold/Brand Pack).</td><td><span class="sev-amber">±1–2% Yellow</span> <span class="sev-red">3%+ Red</span></td></tr>
-                <tr><td>Weekend Opt-In &amp; Post-Revoke</td><td>Detects unapproved Friday evening to Sunday night campaign activations and coupons still firing &gt;24h after revoke request. <em>(Deep-dive queued in Shubham discussion.)</em></td><td><span class="sev-red">0% tolerance Red</span></td></tr>
-                <tr><td>Toing Price-as-Discount Trap</td><td>Flags when regular Swiggy item price stays as base and the Toing price cut is billed as a restaurant discount.</td><td><span class="sev-red">0% tolerance Red</span></td></tr>
-                <tr><td>SDPO / ZDPO &amp; 100% Platform-Shared</td><td>Swiggy and Zomato do not expose their own funded discount share in partner dashboards today. Paused for V1 until a reliable source is established.</td><td><span class="sev-muted">Planned Next Version</span></td></tr>
+                <tr><td>RDPO &amp; RDGMV % (Restaurant Funded)</td><td>Tracked 100% from actual Swiggy &amp; Zomato payout ledgers against locked monthly plan.</td><td><span class="sev-amber">±1–2% Yellow</span> <span class="sev-red">3%+ Red</span></td></tr>
+                <tr><td>Weekend Opt-In &amp; Post-Revoke</td><td>Detects unapproved Fri evening to Sun night activations and coupons still firing &gt;24h after revoke. <em>(Deep-dive in Shubham discussion.)</em></td><td><span class="sev-red">0% tolerance Red</span></td></tr>
+                <tr><td>Sub-Platform Price-as-Discount Trap</td><td>Flags when regular menu price stays as base and the value-channel price cut (Toing / Zomato value programs) is billed as a restaurant discount.</td><td><span class="sev-red">0% tolerance Red</span></td></tr>
+                <tr><td>SDPO / ZDPO &amp; 100% Platform-Shared</td><td>Neither Swiggy nor Zomato exposes their own funded discount share in partner dashboards today. Paused for V1 until a reliable source is established.</td><td><span class="sev-muted">Planned Next Version</span></td></tr>
               </tbody>
             </table>
           </div>`;
       } else if (activeSubTab === 'payouts') {
         el.innerHTML = `
           <div class="section-head">
-            <h2>Payouts tracking and live what-if calculator</h2>
+            <h2>Payouts and settlement</h2>
             <span class="meta-mono">Actual settlements as 100% truth + automatic random deduction guard</span>
           </div>
           <div class="two-col">
@@ -1459,14 +1510,16 @@
             <label class="field">Module
               <select id="fb-pillar">
                 <option>All modules</option>
-                <option>Onboarding only</option>
-                <option>Ads only</option>
-                <option>Discounts only</option>
-                <option>Payouts tracking</option>
+                <option>Raj findings (Swiggy)</option>
+                <option>Harsh findings (Zomato)</option>
+                <option>Onboarding and setup</option>
+                <option>Ads and spends</option>
+                <option>Discounts and offers</option>
+                <option>Payouts and settlement</option>
                 <option>Reports and automations</option>
-                <option>Restaurant side features</option>
-                <option>MarkX POC and Super</option>
-                <option>Continuous monitoring</option>
+                <option>Restaurant view</option>
+                <option>POC and Super views</option>
+                <option>Monitoring and sentinels</option>
               </select>
             </label>
           </div>
