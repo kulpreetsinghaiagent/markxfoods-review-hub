@@ -147,18 +147,17 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Mind Map */
-    .mm-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    /* Mind Map (Full-Width Enlarged 3-Level Tree) */
+    .mm-stack {
+      display: flex;
+      flex-direction: column;
       gap: 20px;
-      align-items: start;
     }
 
     /* Explorer Split Layout (Sidebar + Content) */
     .exp-layout {
       display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
+      grid-template-columns: 244px minmax(0, 1fr);
       gap: 20px;
       align-items: start;
     }
@@ -201,7 +200,7 @@
     .sub-btn.active { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
 
     @media (max-width: 860px) {
-      .mm-grid, .exp-layout { grid-template-columns: 1fr; }
+      .exp-layout { grid-template-columns: 1fr; }
       .exp-sidebar {
         flex-direction: row;
         overflow-x: auto;
@@ -215,18 +214,27 @@
     }
 
     .svg-wrap { width: 100%; overflow-x: auto; padding: 8px 0; }
-    svg.mindmap { width: 100%; min-width: 440px; height: auto; display: block; }
+    svg.mindmap { width: 100%; min-width: 920px; height: auto; display: block; }
 
-    .mm-line { fill: none; stroke: var(--hairline-strong); stroke-width: 1.5; transition: stroke 160ms var(--ease), stroke-width 160ms var(--ease); }
-    .mm-line.active { stroke: var(--accent); stroke-width: 2; }
+    .mm-line { fill: none; stroke: var(--hairline-strong); stroke-width: 1.4; transition: stroke 160ms var(--ease), stroke-width 160ms var(--ease); }
+    .mm-line.active { stroke: var(--accent); stroke-width: 2.2; }
+    .mm-subline { fill: none; stroke: var(--hairline); stroke-width: 1.2; transition: stroke 160ms var(--ease); }
+    .mm-subline.active { stroke: color-mix(in srgb, var(--accent) 65%, transparent); stroke-width: 1.6; }
+
     .mm-node { cursor: pointer; }
     .mm-node rect { fill: var(--surface); stroke: var(--hairline-strong); stroke-width: 1.25; rx: 8; transition: fill 140ms var(--ease), stroke 140ms var(--ease); }
     .mm-node:hover rect { fill: var(--surface-subtle); }
-    .mm-node.active rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
-    .mm-node text { font-family: var(--font-sans); font-size: 12.5px; font-weight: 500; fill: var(--ink); pointer-events: none; }
+    .mm-node.active rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+    .mm-node text { font-family: var(--font-sans); font-size: 13px; font-weight: 500; fill: var(--ink); pointer-events: none; }
     .mm-node.active text { fill: var(--accent); }
+
+    .mm-leaf rect { fill: var(--bg); stroke: var(--hairline); stroke-width: 1; rx: 6; transition: fill 140ms var(--ease), stroke 140ms var(--ease); }
+    .mm-leaf.active rect { fill: var(--surface); stroke: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .mm-leaf text { font-family: var(--font-sans); font-size: 12px; fill: var(--ink-secondary); pointer-events: none; }
+    .mm-leaf.active text { fill: var(--ink); }
+
     .mm-hub rect { fill: var(--ink); rx: 10; }
-    .mm-hub text { font-family: var(--font-sans); font-size: 13px; font-weight: 500; fill: var(--bg); }
+    .mm-hub text { font-family: var(--font-sans); font-size: 14px; font-weight: 500; fill: var(--bg); }
 
     .detail-list { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--hairline); }
     .detail-list li { padding: 11px 0; border-bottom: 1px solid var(--hairline); color: var(--ink-secondary); font-size: 13.5px; }
@@ -360,7 +368,7 @@
         <span class="brand-context">Partner review pack for Raj, Harsh and Shubham</span>
       </div>
       <nav class="mode-nav" aria-label="View mode">
-        <button id="btn-explorer" class="mode-btn active" onclick="setMode('explorer')">Module views (12)</button>
+        <button id="btn-explorer" class="mode-btn active" onclick="setMode('explorer')">Module views (14)</button>
         <button id="btn-mindmap" class="mode-btn" onclick="setMode('mindmap')">Mind map</button>
         <button id="btn-slides" class="mode-btn" onclick="setMode('slides')">Slideshow (18)</button>
       </nav>
@@ -370,6 +378,10 @@
     <main id="mode-explorer">
       <div class="exp-layout">
         <aside class="exp-sidebar" role="tablist" aria-label="Dedicated module views">
+          <div class="exp-group-label">Expert findings</div>
+          <button id="sub-raj" class="sub-btn" onclick="setSubTab('raj')">Raj findings</button>
+          <button id="sub-harsh" class="sub-btn" onclick="setSubTab('harsh')">Harsh findings</button>
+
           <div class="exp-group-label">Core modules</div>
           <button id="sub-onboarding" class="sub-btn active" onclick="setSubTab('onboarding')">Onboarding only</button>
           <button id="sub-ads" class="sub-btn" onclick="setSubTab('ads')">Ads only</button>
@@ -393,47 +405,106 @@
       </div>
     </main>
 
-    <!-- MODE 2: INTERACTIVE SVG MIND MAP -->
+    <!-- MODE 2: ENLARGED FULL-WIDTH 3-LEVEL SVG MIND MAP -->
     <section id="mode-mindmap" class="hidden">
-      <div class="mm-grid">
+      <div class="mm-stack">
         <div class="panel">
           <div class="section-head">
-            <h2>System architecture</h2>
-            <span class="meta-mono">5 pillars, Swiggy and Zomato symmetric</span>
+            <h2>Expanded system mind map</h2>
+            <span class="meta-mono">Full 3-level architecture · Select any pillar to inspect rules</span>
           </div>
           <div class="svg-wrap">
-            <svg class="mindmap" viewBox="0 0 540 330" role="img" aria-label="MarkXFoods system mind map">
-              <path id="line-onboarding" class="mm-line active" d="M 186 165 C 235 165, 235 38, 286 38" />
-              <path id="line-dashboards" class="mm-line" d="M 186 165 C 235 165, 235 102, 286 102" />
-              <path id="line-tracking"   class="mm-line" d="M 186 165 L 286 165" />
-              <path id="line-alerts"     class="mm-line" d="M 186 165 C 235 165, 235 228, 286 228" />
-              <path id="line-progress"   class="mm-line" d="M 186 165 C 235 165, 235 292, 286 292" />
+            <svg class="mindmap" viewBox="0 0 1080 560" role="img" aria-label="MarkXFoods expanded 3-level mind map">
+              <!-- Level 1 -> Level 2 Curves -->
+              <path id="line-onboarding" class="mm-line active" d="M 186 280 C 235 280, 235 64, 290 64" />
+              <path id="line-dashboards" class="mm-line" d="M 186 280 C 235 280, 235 172, 290 172" />
+              <path id="line-tracking"   class="mm-line" d="M 186 280 L 290 280" />
+              <path id="line-alerts"     class="mm-line" d="M 186 280 C 235 280, 235 388, 290 388" />
+              <path id="line-progress"   class="mm-line" d="M 186 280 C 235 280, 235 496, 290 496" />
 
+              <!-- Level 2 -> Level 3 Sub-connectors: Onboarding -->
+              <path class="mm-subline sub-onboarding active" d="M 538 64 C 578 64, 578 30, 620 30" />
+              <path class="mm-subline sub-onboarding active" d="M 538 64 L 620 64" />
+              <path class="mm-subline sub-onboarding active" d="M 538 64 C 578 64, 578 98, 620 98" />
+
+              <!-- Level 2 -> Level 3 Sub-connectors: Dashboards -->
+              <path class="mm-subline sub-dashboards" d="M 538 172 C 578 172, 578 138, 620 138" />
+              <path class="mm-subline sub-dashboards" d="M 538 172 L 620 172" />
+              <path class="mm-subline sub-dashboards" d="M 538 172 C 578 172, 578 206, 620 206" />
+
+              <!-- Level 2 -> Level 3 Sub-connectors: Tracking -->
+              <path class="mm-subline sub-tracking" d="M 538 280 C 578 280, 578 246, 620 246" />
+              <path class="mm-subline sub-tracking" d="M 538 280 L 620 280" />
+              <path class="mm-subline sub-tracking" d="M 538 280 C 578 280, 578 314, 620 314" />
+
+              <!-- Level 2 -> Level 3 Sub-connectors: Alerts -->
+              <path class="mm-subline sub-alerts" d="M 538 388 C 578 388, 578 354, 620 354" />
+              <path class="mm-subline sub-alerts" d="M 538 388 L 620 388" />
+              <path class="mm-subline sub-alerts" d="M 538 388 C 578 388, 578 422, 620 422" />
+
+              <!-- Level 2 -> Level 3 Sub-connectors: Progress -->
+              <path class="mm-subline sub-progress" d="M 538 496 C 578 496, 578 462, 620 462" />
+              <path class="mm-subline sub-progress" d="M 538 496 L 620 496" />
+              <path class="mm-subline sub-progress" d="M 538 496 C 578 496, 578 530, 620 530" />
+
+              <!-- Center Hub -->
               <g class="mm-hub">
-                <rect x="12" y="137" width="174" height="56" />
-                <text x="99" y="161" text-anchor="middle">MarkXFoods</text>
-                <text x="99" y="178" text-anchor="middle" style="font-size:11px; opacity:0.75;">Swiggy and Zomato parity</text>
+                <rect x="12" y="248" width="174" height="64" />
+                <text x="99" y="276" text-anchor="middle">MarkXFoods</text>
+                <text x="99" y="295" text-anchor="middle" style="font-size:11.5px; opacity:0.75;">Swiggy and Zomato parity</text>
               </g>
 
+              <!-- 5 Primary Pillars -->
               <g id="node-onboarding" class="mm-node active" tabindex="0" role="button" onclick="selectPillar('onboarding')" onkeydown="if(event.key==='Enter')selectPillar('onboarding')">
-                <rect x="286" y="16" width="242" height="44" />
-                <text x="302" y="42">Onboarding and Toing check</text>
+                <rect x="290" y="40" width="248" height="48" />
+                <text x="306" y="69">Onboarding and Toing check</text>
               </g>
               <g id="node-dashboards" class="mm-node" tabindex="0" role="button" onclick="selectPillar('dashboards')" onkeydown="if(event.key==='Enter')selectPillar('dashboards')">
-                <rect x="286" y="80" width="242" height="44" />
-                <text x="302" y="106">Planned views and tiers</text>
+                <rect x="290" y="148" width="248" height="48" />
+                <text x="306" y="177">Planned views and tiers</text>
               </g>
               <g id="node-tracking" class="mm-node" tabindex="0" role="button" onclick="selectPillar('tracking')" onkeydown="if(event.key==='Enter')selectPillar('tracking')">
-                <rect x="286" y="143" width="242" height="44" />
-                <text x="302" y="169">Ads SPO, RDPO and payouts</text>
+                <rect x="290" y="256" width="248" height="48" />
+                <text x="306" y="285">Ads SPO, RDPO and payouts</text>
               </g>
               <g id="node-alerts" class="mm-node" tabindex="0" role="button" onclick="selectPillar('alerts')" onkeydown="if(event.key==='Enter')selectPillar('alerts')">
-                <rect x="286" y="206" width="242" height="44" />
-                <text x="302" y="232">Monitoring and six sentinels</text>
+                <rect x="290" y="364" width="248" height="48" />
+                <text x="306" y="393">Monitoring and six sentinels</text>
               </g>
               <g id="node-progress" class="mm-node" tabindex="0" role="button" onclick="selectPillar('progress')" onkeydown="if(event.key==='Enter')selectPillar('progress')">
-                <rect x="286" y="270" width="242" height="44" />
-                <text x="302" y="296">Done, pending and V2</text>
+                <rect x="290" y="472" width="248" height="48" />
+                <text x="306" y="501">Done, pending and V2</text>
+              </g>
+
+              <!-- Level 3 Leaf Nodes (15 Detail Nodes) -->
+              <g class="mm-leaf leaf-onboarding active" onclick="selectPillar('onboarding')" style="cursor:pointer;">
+                <rect x="620" y="16" width="444" height="28" /><text x="632" y="34">Parallel Dual-IDs (Toing = Swiggy ID) + 2-shift working hours</text>
+                <rect x="620" y="50" width="444" height="28" /><text x="632" y="68">Mandatory POC item-by-item Toing price verification</text>
+                <rect x="620" y="84" width="444" height="28" /><text x="632" y="102">Stage 1/2 OTP MoU + 3-6 mo Day-0 audit + Organic Matrix gate</text>
+              </g>
+
+              <g class="mm-leaf leaf-dashboards" onclick="selectPillar('dashboards')" style="cursor:pointer;">
+                <rect x="620" y="124" width="444" height="28" /><text x="632" y="142">Restaurant View: 5 daily anchors + Swiggy/Zomato/Both + Res UE</text>
+                <rect x="620" y="158" width="444" height="28" /><text x="632" y="176">POC View: Live Monitor + Holiday slots + Inline RCA + Data-Health</text>
+                <rect x="620" y="192" width="444" height="28" /><text x="632" y="210">Super View: POC Rankings + Our UE + 7-Section Monthly Brand PDF</text>
+              </g>
+
+              <g class="mm-leaf leaf-tracking" onclick="selectPillar('tracking')" style="cursor:pointer;">
+                <rect x="620" y="232" width="444" height="28" /><text x="632" y="250">Whole-sole Ads SPO (6 buckets) + Ads FOC excluded from paid caps</text>
+                <rect x="620" y="266" width="444" height="28" /><text x="632" y="284">RDPO active in V1 (SDPO/ZDPO platform share parked for V2)</text>
+                <rect x="620" y="300" width="444" height="28" /><text x="632" y="318">Live Monthly Payout What-If Calculator + Schema Sentinel + 18% GST</text>
+              </g>
+
+              <g class="mm-leaf leaf-alerts" onclick="selectPillar('alerts')" style="cursor:pointer;">
+                <rect x="620" y="340" width="444" height="28" /><text x="632" y="358">CPC Click Price Inflation (5-10% watch / 10%+ red) + 0% month-end dump</text>
+                <rect x="620" y="374" width="444" height="28" /><text x="632" y="392">Pre-Month Approval ID + 15-min/2-order Auto-Close + Dispute Ledger</text>
+                <rect x="620" y="408" width="444" height="28" /><text x="632" y="426">Shubham deep-dive: Live frontend tracking, projection cards, item monitor</text>
+              </g>
+
+              <g class="mm-leaf leaf-progress" onclick="selectPillar('progress')" style="cursor:pointer;">
+                <rect x="620" y="448" width="444" height="28" /><text x="632" y="466">Done: Scrapers, Toing/Hyperpure split, Schema Sentinel, core views</text>
+                <rect x="620" y="482" width="444" height="28" /><text x="632" y="500">Pending V1: Weekly ad persistence, Swiggy Ads puller, 6 Sentinels, PDF</text>
+                <rect x="620" y="516" width="444" height="28" /><text x="632" y="534">Planned V2: Platform discount share, Competitor Intel, MoM, extra apps</text>
               </g>
             </svg>
           </div>
@@ -712,6 +783,8 @@
       Object.keys(PILLARS).forEach(k => {
         document.getElementById('node-' + k).classList.toggle('active', k === id);
         document.getElementById('line-' + k).classList.toggle('active', k === id);
+        document.querySelectorAll('.sub-' + k).forEach(el => el.classList.toggle('active', k === id));
+        document.querySelectorAll('.leaf-' + k).forEach(el => el.classList.toggle('active', k === id));
       });
       const p = PILLARS[id];
       document.getElementById('mindmap-detail').innerHTML = `
@@ -753,7 +826,7 @@
 
     function setSubTab(tab) {
       activeSubTab = tab;
-      ['onboarding', 'ads', 'discounts', 'payouts', 'automations', 'restaurant', 'poc', 'monitoring', 'glossary', 'calcs', 'status', 'feedback'].forEach(t => {
+      ['raj', 'harsh', 'onboarding', 'ads', 'discounts', 'payouts', 'automations', 'restaurant', 'poc', 'monitoring', 'glossary', 'calcs', 'status', 'feedback'].forEach(t => {
         document.getElementById('sub-' + t).classList.toggle('active', t === tab);
       });
       renderExplorer();
@@ -781,7 +854,47 @@
     function renderExplorer() {
       const el = document.getElementById('explorer-content');
 
-      if (activeSubTab === 'onboarding') {
+      if (activeSubTab === 'raj') {
+        el.innerHTML = `
+          <div class="section-head">
+            <h2>Raj findings (Swiggy insider intelligence)</h2>
+            <span class="meta-mono">Every rule below is mirrored symmetrically onto Zomato</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Finding from Raj</th><th>What happens on the ground</th><th>How MarkXFoods handles it (Both Platforms)</th></tr></thead>
+              <tbody>
+                <tr><td>Stage 1: CPC Click Price Inflation</td><td>Per-click CPC rates silently rise mid-month without partner notice, draining ad budgets faster.</td><td>Track Effective CPC (spend ÷ clicks) daily/weekly: <span class="sev-amber">5–10% Yellow</span> / <span class="sev-red">10%+ Red</span>.</td></tr>
+                <tr><td>Stage 2: Month-End Zero-Delivery Dumps</td><td>Near Days 28–31, shortfalls are covered by marking RID-level deductions across Unlimited, Automated UL, Top Picks, Hyperboost, CBA, and Topical without actual delivery.</td><td><strong>Zero Tolerance (0%)</strong> sentinel cross-checking payout deductions against served impressions/clicks + locked Approval ID.</td></tr>
+                <tr><td>Whole-Sole Ads SPO (6 Buckets)</td><td>Swiggy tracks CPC-only Ads RPO (to maximise). Restaurants bleed across 6+ separate ad billing headers.</td><td>Minimise whole-sole <strong>Ads SPO</strong> split cleanly into CPC, CBA, Unlimited, Hyperboost, Top Picks, and Topical/Other.</td></tr>
+                <tr><td>Unspent Budget Skimming &amp; Stacking</td><td>Unspent Month N ad cap forcibly deducted in Month N+1 Week 1; multiple ad products stacked in one weekly payout.</td><td>Cross-month reconciliation (Month N delivered vs Month N+1 Wk1 deducted) + alert when &gt;2 ad headers stack in one week.</td></tr>
+                <tr><td>Toing Pricing &amp; Commission Trap</td><td>Toing shares the Swiggy outlet ID; backend defects leave regular Swiggy prices as base and bill the cut as a restaurant discount.</td><td><strong>Mandatory POC item-by-item Toing price check</strong> during onboarding + ongoing base-price vs Toing-price sentinel.</td></tr>
+                <tr><td>15-Min / 2-Order Circuit Breaker</td><td>Live unconsented discounts or price tampering drain margin rapidly during peak lunch/dinner rush.</td><td>T=0 instant alert + auto-pause at 15 minutes or 2nd affected order (independent Outlet × Platform toggles).</td></tr>
+                <tr><td>Scorecard &amp; Team Accountability</td><td>Internal POC/ASM tracking uses baselines, targets, MTD pace, and highest/weakest parameter rankings.</td><td>Used strictly as reference to build MarkXFoods's own 3-View system (Restaurant, POC + Live Monitor, Super View).</td></tr>
+              </tbody>
+            </table>
+          </div>`;
+      } else if (activeSubTab === 'harsh') {
+        el.innerHTML = `
+          <div class="section-head">
+            <h2>Harsh findings (Zomato and consultancy intelligence)</h2>
+            <span class="meta-mono">Every rule below is mirrored symmetrically onto Swiggy</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Finding from Harsh</th><th>What happens on the ground</th><th>How MarkXFoods handles it (Both Platforms)</th></tr></thead>
+              <tbody>
+                <tr><td>Platform % &amp; GST Basis</td><td>Zomato calculates all %s (ads, discounts, fees) on <strong>Customer-Paid Value (CV = GMV − Discount)</strong>, whereas Swiggy uses Food GMV; both add 18% GST on fees/ads.</td><td>Locked exact platform basis + 18% GST into pre-month budgets, Live Payout What-If Calculator, and payout audits.</td></tr>
+                <tr><td>Ads FOC &amp; Mid-Month Split Pacing</td><td>Free-of-Cost (FOC) ad credits and mid-month daily budget splits (e.g. 1st–9th vs 10th–30th) + GM2 baseline/incremental rules distort naive cap alerts.</td><td>Exclude <strong>Ads FOC</strong> from paid caps and support split daily budgets &amp; GM2 pacing symmetrically on both platforms.</td></tr>
+                <tr><td>Hyperpure &amp; Non-Operating Exclusions</td><td>Hyperpure ingredient bills deducted from Zomato payouts make Bank Payout look artificially low and inflate Burn %.</td><td>Exclude <strong>Hyperpure</strong> (Zomato) and <strong>Packaging Material</strong> (Swiggy) from Burn % and display them cleanly as separate lines.</td></tr>
+                <tr><td>3-Benchmark Rolling Burn Context</td><td>Single-day or single-week burn % hides whether margin creep is temporary or structural.</td><td>Show Current MTD Burn % side-by-side against <strong>Avg (Last 3 Payouts)</strong> and <strong>Avg (Last 3 Months)</strong>.</td></tr>
+                <tr><td>Pre-Onboarding Audit &amp; Mindset Split</td><td>Partners either prioritize cash realization (50–55% net payout) or top-line GMV growth; legacy campaigns leak cash if not audited on Day 0.</td><td>3–6 month Day-0 audit (Continue/Revoke) + In-Person Strategy Meeting locking Payout-Centric vs Growth-Centric goals.</td></tr>
+                <tr><td>Menu Hygiene, On-Hold &amp; Reviews</td><td>Rejected items/images stay silently hidden; stock photos hurt conversion; written reviews explain why star ratings drop.</td><td>Auto-pull <strong>Items/Images on Hold</strong>, enforce Team-Only original photos, track <strong>FOR/MFR</strong>, and split Star Ratings vs Written Reviews.</td></tr>
+                <tr><td>7-Section Monthly Brand PDF &amp; Math</td><td>Averaging daily percentages creates wrong monthly numbers; putting Burn % on Page 1 triggers panic before owners see growth.</td><td>Enforce <strong>Weighted-Totals-Only math</strong>, keep Burn % off Cover/Page 1, and automate 1-click 7-Section PDF delivery.</td></tr>
+              </tbody>
+            </table>
+          </div>`;
+      } else if (activeSubTab === 'onboarding') {
         el.innerHTML = `
           <div class="section-head">
             <h2>Onboarding only</h2>
